@@ -5,4 +5,12 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   base: './', // Ensures relative assets resolution for GitHub Pages or static hosts
+  server: {
+    port: 3000,
+    strictPort: false,
+  },
+  preview: {
+    port: 3000,
+    strictPort: false,
+  },
 })

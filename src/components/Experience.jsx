@@ -1,90 +1,61 @@
 import React from 'react';
-import { experiences } from '../data/portfolioData';
-import { Award, Users, Palette, Code, CheckCircle2, Calendar } from 'lucide-react';
-
-const iconMap = {
-  Leadership: Users,
-  "Creative & Design": Palette,
-  "Advocacy & Media": Award,
-  Engineering: Code,
-};
+import { experienceData } from '../data/portfolioData';
+import { Briefcase } from 'lucide-react';
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-24 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="experience" className="py-24 bg-white relative border-y border-palette-border">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
-        <div className="space-y-2 mb-12">
-          <div className="text-xs font-mono uppercase tracking-widest text-cyan-400 font-semibold">
-            04 / Involvement
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Experience & Leadership
+        {/* Section Title */}
+        <div className="text-center mb-16 space-y-2">
+          <span className="text-xs font-mono uppercase tracking-widest text-palette-teal font-bold">
+            Leadership & Track Record
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-palette-navy tracking-tight">
+            My Work <span className="text-palette-teal">Experience</span>
           </h2>
-          <div className="w-12 h-1 bg-cyan-500 rounded-full" />
-          <p className="text-slate-400 text-sm sm:text-base max-w-2xl pt-1">
-            Roles where I take responsibility, direct design initiatives, and lead cross-functional student teams.
-          </p>
+          <div className="w-12 h-1 bg-palette-navy mx-auto rounded-full mt-3" />
         </div>
 
-        {/* Timeline Layout */}
-        <div className="relative border-l-2 border-slate-800 ml-4 md:ml-32 space-y-12">
-          {experiences.map((exp, idx) => {
-            const IconComponent = iconMap[exp.type] || Award;
-            return (
-              <div key={idx} className="relative pl-8 md:pl-10 group">
-                
-                {/* Timeline Dot with Icon */}
-                <div className="absolute -left-[17px] top-1.5 w-8 h-8 rounded-full bg-slate-900 border-2 border-cyan-500/80 flex items-center justify-center text-cyan-400 shadow-md shadow-cyan-500/20 group-hover:scale-110 group-hover:border-cyan-300 transition-transform">
-                  <IconComponent className="w-3.5 h-3.5" />
+        {/* Timeline Matching Reference Style */}
+        <div className="space-y-12 relative">
+          {experienceData.map((item, index) => (
+            <div 
+              key={index}
+              className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start group"
+            >
+              {/* Left Column: Organization & Period */}
+              <div className="md:col-span-4 md:text-right space-y-1">
+                <h3 className="text-base sm:text-lg font-bold text-palette-navy group-hover:text-palette-teal transition-colors">
+                  {item.organization}
+                </h3>
+                <div className="text-xs font-mono text-palette-text-muted font-medium">
+                  {item.period}
                 </div>
-
-                {/* Left Date label for desktop */}
-                <div className="hidden md:block absolute -left-36 top-2 text-xs font-mono text-cyan-400/90 font-medium text-right w-24">
-                  {exp.period}
-                </div>
-
-                {/* Content Box */}
-                <div className="p-6 rounded-2xl glass-panel glass-panel-hover border border-slate-800 space-y-4">
-                  
-                  {/* Title & Org */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                    <div>
-                      <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-cyan-300 transition-colors">
-                        {exp.role}
-                      </h3>
-                      <div className="text-sm font-semibold text-slate-300">
-                        {exp.organization}
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <span className="md:hidden inline-flex items-center gap-1 text-xs font-mono text-cyan-400">
-                        <Calendar className="w-3 h-3" />
-                        {exp.period}
-                      </span>
-                      <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
-                        {exp.type}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Highlights */}
-                  <ul className="space-y-2 pt-1">
-                    {exp.highlights.map((item, hIdx) => (
-                      <li key={hIdx} className="flex items-start gap-2.5 text-sm text-slate-300 leading-relaxed">
-                        <CheckCircle2 className="w-4 h-4 text-cyan-400/80 shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                </div>
-
               </div>
-            );
-          })}
+
+              {/* Center Column: Node Dot with Connector */}
+              <div className="hidden md:flex md:col-span-1 justify-center relative self-stretch">
+                <div className="w-5 h-5 rounded-full border-2 border-palette-navy bg-white flex items-center justify-center z-10 group-hover:border-palette-teal group-hover:scale-110 transition-all">
+                  <div className="w-2 h-2 rounded-full bg-palette-navy group-hover:bg-palette-teal" />
+                </div>
+                {index !== experienceData.length - 1 && (
+                  <div className="absolute top-5 bottom-[-48px] w-0.5 bg-slate-200" />
+                )}
+              </div>
+
+              {/* Right Column: Role & Summary Description */}
+              <div className="md:col-span-7 space-y-2 pl-2 md:pl-0">
+                <div className="inline-block text-sm sm:text-base font-bold text-palette-navy">
+                  {item.role}
+                </div>
+                <p className="text-xs sm:text-sm text-palette-text-body leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
 
       </div>

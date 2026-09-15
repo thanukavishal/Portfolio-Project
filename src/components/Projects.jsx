@@ -1,147 +1,114 @@
 import React, { useState } from 'react';
-import { projects, personalInfo } from '../data/portfolioData';
-import { ExternalLink, Github, BookOpen, ArrowRight, Sparkles } from 'lucide-react';
+import { featuredProjects } from '../data/portfolioData';
+import { ArrowUpRight, BookOpen, ExternalLink, Github, Sparkles } from 'lucide-react';
 
-export default function Projects({ onOpenCaseStudy }) {
-  const [activeFilter, setActiveFilter] = useState('All');
-
-  const categories = ['All', 'Full-Stack', 'AI / Computer Vision', 'Design'];
-
-  const filteredProjects = activeFilter === 'All' 
-    ? projects 
-    : projects.filter(p => p.category === activeFilter);
+export default function Projects({ onOpenCaseStudy, onNavigateAllProjects }) {
+  const [activeProjectIdx, setActiveProjectIdx] = useState(0);
 
   return (
-    <section id="projects" className="py-24 relative">
+    <section id="projects" className="py-24 bg-white relative border-t border-palette-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        {/* Section Header with "See All" pill button matching reference */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
           <div className="space-y-2">
-            <div className="text-xs font-mono uppercase tracking-widest text-cyan-400 font-semibold">
-              02 / Work & Engineering
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Featured Projects
+            <span className="text-xs font-mono uppercase tracking-widest text-palette-teal font-bold">
+              Selected Showcase
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-palette-navy tracking-tight">
+              Lets have a look at <br />
+              my <span className="text-palette-teal">Portfolio</span>
             </h2>
-            <div className="w-12 h-1 bg-cyan-500 rounded-full" />
-            <p className="text-slate-400 text-sm sm:text-base max-w-xl pt-1">
-              Carefully crafted software projects with detailed case studies on problem formulation, system architecture, and implementation.
-            </p>
           </div>
 
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap gap-2">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveFilter(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-all duration-200 ${
-                  activeFilter === cat
-                    ? 'bg-cyan-500 text-slate-950 font-bold shadow-md shadow-cyan-500/20'
-                    : 'bg-slate-900/80 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+          {/* "See All" Button matching reference PDF */}
+          <button
+            onClick={onNavigateAllProjects}
+            className="self-start sm:self-auto inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-bold text-white bg-palette-navy hover:bg-palette-indigo shadow-md hover:shadow-lg transition-all"
+          >
+            <span>See All</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-palette-teal" />
+          </button>
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {filteredProjects.map((project, idx) => (
+        {/* Featured Project Cards Grid */}
+        <div className="space-y-16">
+          {featuredProjects.map((project, idx) => (
             <div
               key={project.id}
-              className="rounded-2xl glass-panel glass-panel-hover overflow-hidden flex flex-col justify-between border border-slate-800 group"
+              className="bg-palette-canvas rounded-3xl p-6 sm:p-10 border border-palette-border shadow-sm hover:shadow-xl transition-all duration-300"
             >
-              {/* Card Media Preview */}
-              <div className="relative h-56 sm:h-64 overflow-hidden bg-slate-950">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0e1626] via-[#0e1626]/40 to-transparent" />
-
-                {/* Badges on image */}
-                <div className="absolute top-4 left-4 flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-md text-[11px] font-mono font-bold bg-slate-950/85 text-cyan-300 border border-cyan-800/60 backdrop-blur-sm">
-                    0{idx + 1}
-                  </span>
-                  <span className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-900/85 text-slate-300 border border-slate-800 backdrop-blur-sm">
-                    {project.category}
-                  </span>
+              {/* Top Tags Bar matching reference: Landing Page • Product Design • Animation... */}
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-palette-border/80 mb-6">
+                <div className="flex flex-wrap gap-2">
+                  {project.tags.map((tag, tIdx) => (
+                    <span
+                      key={tIdx}
+                      className="text-[11px] font-mono px-3 py-1 rounded-full bg-white text-palette-navy border border-palette-border font-semibold"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
+
+                <span className="text-xs font-mono text-palette-text-muted">
+                  0{idx + 1} / 0{featuredProjects.length}
+                </span>
               </div>
 
-              {/* Card Body */}
-              <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-6">
-                <div className="space-y-3">
-                  <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-cyan-300 transition-colors">
-                    {project.title}
-                  </h3>
-
-                  <div className="text-xs font-mono text-cyan-400 font-medium">
-                    {project.tagline}
+              {/* Two Column Project Preview */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                
+                {/* Left: Device/Mockup Display */}
+                <div className="lg:col-span-7">
+                  <div className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-slate-900 shadow-xl border border-slate-200 group">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-palette-navy/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   </div>
-
-                  {/* Tech stack badges */}
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {project.tags.slice(0, 5).map((tag, tIdx) => (
-                      <span
-                        key={tIdx}
-                        className="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-900/90 text-slate-300 border border-slate-800"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                    {project.tags.length > 5 && (
-                      <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-900 text-slate-400">
-                        +{project.tags.length - 5}
-                      </span>
-                    )}
-                  </div>
-
-                  <p className="text-sm text-slate-400 leading-relaxed line-clamp-3">
-                    {project.shortDescription}
-                  </p>
                 </div>
 
-                {/* Card Action Buttons */}
-                <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-3">
-                  <button
-                    onClick={() => onOpenCaseStudy(project)}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-950 bg-cyan-400 hover:bg-cyan-300 transition-colors shadow-sm"
-                  >
-                    <BookOpen className="w-3.5 h-3.5" />
-                    <span>Case Study</span>
-                  </button>
+                {/* Right: Title, Description, and Actions matching reference */}
+                <div className="lg:col-span-5 space-y-5">
+                  <div className="space-y-2">
+                    <span className="text-xs font-mono uppercase tracking-wider text-palette-teal font-bold">
+                      {project.category}
+                    </span>
+                    <h3 className="text-2xl sm:text-3xl font-extrabold text-palette-navy tracking-tight flex items-center gap-2 group">
+                      <span>{project.title}</span>
+                      <ArrowUpRight className="w-5 h-5 text-palette-teal" />
+                    </h3>
+                    <div className="text-xs sm:text-sm font-semibold text-palette-text-muted">
+                      {project.subtitle}
+                    </div>
+                  </div>
 
-                  <div className="flex items-center gap-2">
+                  <p className="text-xs sm:text-sm text-palette-text-body leading-relaxed">
+                    {project.description}
+                  </p>
+
+                  {/* Actions: Case Study & External Links */}
+                  <div className="pt-2 flex flex-wrap items-center gap-3">
+                    <button
+                      onClick={() => onOpenCaseStudy(project)}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-white bg-palette-navy hover:bg-palette-indigo shadow-md transition-all hover:scale-105"
+                    >
+                      <BookOpen className="w-3.5 h-3.5 text-palette-teal" />
+                      <span>Read Case Study</span>
+                    </button>
+
                     {project.githubUrl && (
                       <a
                         href={project.githubUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-800 transition-colors"
-                        title="GitHub Repository"
-                        aria-label="GitHub Repository"
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold text-palette-navy bg-white hover:bg-slate-100 border border-palette-border transition-all"
                       >
-                        <Github className="w-4 h-4" />
-                      </a>
-                    )}
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-800 transition-colors"
-                        title="Live Demo"
-                        aria-label="Live Demo"
-                      >
-                        <ExternalLink className="w-4 h-4" />
+                        <Github className="w-3.5 h-3.5" />
+                        <span>GitHub</span>
                       </a>
                     )}
                   </div>
@@ -152,17 +119,15 @@ export default function Projects({ onOpenCaseStudy }) {
           ))}
         </div>
 
-        {/* View All Projects CTA */}
-        <div className="mt-14 text-center">
-          <a
-            href={personalInfo.github}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 hover:text-cyan-400 group transition-colors"
+        {/* Bottom CTA to view all projects */}
+        <div className="mt-16 text-center">
+          <button
+            onClick={onNavigateAllProjects}
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-xs sm:text-sm font-bold text-palette-navy bg-slate-100 hover:bg-slate-200 border border-palette-border transition-all hover:-translate-y-0.5"
           >
-            <span>View all repositories on GitHub</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </a>
+            <span>Explore All Projects & Prototypes</span>
+            <ArrowUpRight className="w-4 h-4 text-palette-teal" />
+          </button>
         </div>
 
       </div>
