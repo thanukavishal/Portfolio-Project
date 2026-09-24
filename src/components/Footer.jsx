@@ -31,8 +31,12 @@ export default function Footer({ onNavigatePage }) {
           
           {/* Brand & Brief Story */}
           <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-palette-teal fill-palette-teal" />
+            <div className="flex items-center gap-3">
+              <img
+                src={personalInfo.portraitImage}
+                alt="Thanuka Vishal"
+                className="w-10 h-10 rounded-full object-cover object-top border-2 border-palette-teal shadow-md"
+              />
               <span className="font-extrabold text-xl tracking-tight uppercase">
                 Thanuka <span className="text-palette-teal">Vishal</span>
               </span>

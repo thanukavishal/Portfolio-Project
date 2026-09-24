@@ -17,11 +17,11 @@ export default function WhyHireMe() {
               <div className="arch-frame overflow-hidden bg-gradient-to-b from-palette-navy via-palette-indigo to-palette-steel p-2 shadow-2xl border-4 border-white">
                 <div className="arch-frame overflow-hidden aspect-[4/5] bg-slate-900 relative">
                   <img
-                    src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80"
-                    alt="Why Hire Thanuka"
+                    src={personalInfo.secondaryPortrait}
+                    alt="Thanuka Vishal - University of Peradeniya CS"
                     className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-palette-navy/70 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-palette-navy/70 via-transparent to-transparent pointer-events-none" />
                 </div>
               </div>
 

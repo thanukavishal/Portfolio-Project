@@ -70,7 +70,7 @@ export default function Hero({ onExploreProjects }) {
                   />
                   
                   {/* Subtle gradient vignette at bottom */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-palette-navy/80 via-transparent to-transparent opacity-70" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-palette-navy/80 via-transparent to-transparent opacity-70 pointer-events-none" />
 
                   {/* Dual Action Pills floating directly at bottom of portrait matching reference */}
                   <div className="absolute bottom-4 left-0 right-0 flex items-center justify-center gap-2 px-4 z-10">

@@ -127,12 +127,19 @@ export default function Navbar({ activePage, setActivePage }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           
-          {/* Logo matching ✦ JCREA style */}
+          {/* Logo with Thanuka's avatar */}
           <button 
             onClick={() => { setActivePage('home'); setActiveSection('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-            className="flex items-center gap-2 text-palette-navy hover:opacity-80 transition-opacity text-left cursor-pointer"
+            className="flex items-center gap-2.5 text-palette-navy hover:opacity-85 transition-opacity text-left cursor-pointer group"
           >
-            <Sparkles className="w-5 h-5 text-palette-teal fill-palette-teal" />
+            <div className="relative">
+              <img
+                src={personalInfo.portraitImage}
+                alt="Thanuka Vishal"
+                className="w-8 h-8 rounded-full object-cover object-top border-2 border-palette-teal shadow-xs group-hover:scale-105 transition-transform"
+              />
+              <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white" title="Available for opportunities" />
+            </div>
             <span className="font-extrabold text-xl tracking-tight text-palette-navy font-sans uppercase">
               Thanuka <span className="text-palette-teal">Vishal</span>
             </span>

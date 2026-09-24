@@ -1,3 +1,6 @@
+import thanukaPhoto01 from '../assets/Thanuka_vishal_01.png';
+import thanukaPhoto02 from '../assets/Thanuka_vishal_02.jpg';
+
 export const personalInfo = {
   name: "Thanuka Vishal",
   title: "Full-Stack & AI Developer",
@@ -13,8 +16,13 @@ export const personalInfo = {
   phone: "+94 77 123 4567",
   github: "https://github.com/thanukavishal",
   linkedin: "https://linkedin.com/in/thanuka-vishal",
-  // Sample portrait image that can be replaced anytime
-  portraitImage: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=80",
+  // Authentic Portfolio Portraits
+  portraitImage: thanukaPhoto01,
+  secondaryPortrait: thanukaPhoto02,
+  photos: {
+    studioFormal: thanukaPhoto01,
+    campusTech: thanukaPhoto02,
+  },
 };
 
 export const servicesData = [
