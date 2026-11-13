@@ -1,34 +1,29 @@
 import React, { useState, useEffect } from 'react';
-import { personalInfo } from '../data/portfolioData';
-import { Menu, X, ArrowUpRight, Sparkles } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
 
 export default function Navbar({ activePage, setActivePage }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
 
-  // Track scroll for sticky background and active section scroll spy
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
 
       if (activePage !== 'home') return;
 
-      // If near top
       if (window.scrollY < 120) {
         setActiveSection('home');
         return;
       }
 
-      // If reached bottom of page
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 100) {
         setActiveSection('contact');
         return;
       }
 
-      // Track sections in order
-      const sections = ['home', 'services', 'experience', 'about', 'projects', 'contact'];
-      const scrollPosition = window.scrollY + 220; // offset for navbar height
+      const sections = ['home', 'about', 'services', 'experience', 'projects', 'contact'];
+      const scrollPosition = window.scrollY + 220;
 
       for (let i = sections.length - 1; i >= 0; i--) {
         const id = sections[i];
@@ -44,8 +39,7 @@ export default function Navbar({ activePage, setActivePage }) {
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll(); // Initial evaluation
-
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, [activePage]);
 
@@ -53,66 +47,67 @@ export default function Navbar({ activePage, setActivePage }) {
     { 
       id: 'home', 
       label: 'Home', 
-      href: '#home', 
-      onClick: () => { 
-        setActivePage('home'); 
+      href: '#home',
+      action: () => {
+        setActivePage('home');
         setActiveSection('home');
-        window.scrollTo({ top: 0, behavior: 'smooth' }); 
-      } 
-    },
-    { 
-      id: 'services', 
-      label: 'Services', 
-      href: '#services', 
-      onClick: () => { 
-        setActivePage('home'); 
-        setActiveSection('services');
-      } 
-    },
-    { 
-      id: 'experience', 
-      label: 'Experience', 
-      href: '#experience', 
-      onClick: () => { 
-        setActivePage('home'); 
-        setActiveSection('experience');
-      } 
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     },
     { 
       id: 'about', 
       label: 'About', 
-      href: '#about', 
-      onClick: () => { 
-        setActivePage('home'); 
+      href: '#about',
+      action: () => {
+        setActivePage('home');
         setActiveSection('about');
-      } 
+        const el = document.getElementById('about');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+    },
+    { 
+      id: 'services', 
+      label: 'Services', 
+      href: '#services',
+      action: () => {
+        setActivePage('home');
+        setActiveSection('services');
+        const el = document.getElementById('services');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+    },
+    { 
+      id: 'experience', 
+      label: 'Experience', 
+      href: '#experience',
+      action: () => {
+        setActivePage('home');
+        setActiveSection('experience');
+        const el = document.getElementById('experience');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
     },
     { 
       id: 'projects', 
-      label: 'Projects', 
-      href: '#projects', 
-      onClick: () => { 
-        setActivePage('home'); 
+      label: 'Portfolio', 
+      href: '#projects',
+      action: () => {
+        setActivePage('home');
         setActiveSection('projects');
-      } 
-    },
-    { 
-      id: 'all-projects', 
-      label: 'All Projects', 
-      href: '#all-projects', 
-      onClick: () => { 
-        setActivePage('all-projects'); 
-        window.scrollTo({ top: 0, behavior: 'smooth' }); 
-      } 
+        const el = document.getElementById('projects');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
     },
     { 
       id: 'contact', 
       label: 'Contact', 
-      href: '#contact', 
-      onClick: () => { 
-        setActivePage('home'); 
+      href: '#contact',
+      action: () => {
+        setActivePage('home');
         setActiveSection('contact');
-      } 
+        const el = document.getElementById('contact');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
     },
   ];
 
@@ -120,79 +115,83 @@ export default function Navbar({ activePage, setActivePage }) {
     <header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled 
-          ? 'bg-[#ffffff]/92 backdrop-blur-md border-b border-palette-border shadow-sm py-3.5' 
+          ? 'bg-[#F5F7FC]/90 backdrop-blur-md border-b border-[#E6EAF3] py-3.5 shadow-sm' 
           : 'bg-transparent py-5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           
-          {/* Logo with Thanuka's avatar */}
+          {/* Logo with TV mark */}
           <button 
-            onClick={() => { setActivePage('home'); setActiveSection('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-            className="flex items-center gap-2.5 text-palette-navy hover:opacity-85 transition-opacity text-left cursor-pointer group"
+            onClick={() => {
+              setActivePage('home');
+              setActiveSection('home');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="flex items-center gap-2.5 text-left cursor-pointer group focus:outline-none"
           >
-            <div className="relative">
-              <img
-                src={personalInfo.portraitImage}
-                alt="Thanuka Vishal"
-                className="w-8 h-8 rounded-full object-cover object-top border-2 border-palette-teal shadow-xs group-hover:scale-105 transition-transform"
-              />
-              <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white" title="Available for opportunities" />
+            {/* TV Monogram SVG */}
+            <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-transparent group-hover:scale-105 transition-transform">
+              <svg width="34" height="28" viewBox="0 0 34 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                {/* T bar in Navy */}
+                <path d="M2 5H18" stroke="#11145C" strokeWidth="3.5" strokeLinecap="round" />
+                <path d="M10 5V24" stroke="#11145C" strokeWidth="3.5" strokeLinecap="round" />
+                {/* V shape with Teal accent */}
+                <path d="M16 5L24 24L32 5" stroke="#16C7B5" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </div>
-            <span className="font-extrabold text-xl tracking-tight text-palette-navy font-sans uppercase">
-              Thanuka <span className="text-palette-teal">Vishal</span>
-            </span>
+            <div className="flex flex-col">
+              <span className="font-extrabold text-base sm:text-lg tracking-wider text-[#11145C] font-sans uppercase leading-none">
+                Thanuka <span className="text-[#16C7B5]">Vishal</span>
+              </span>
+            </div>
           </button>
 
-          {/* Desktop Navigation Links with Active Section Scroll Spy */}
-          <nav className="hidden md:flex items-center gap-1 bg-white border border-palette-border rounded-full px-5 py-2 shadow-sm">
+          {/* Desktop Navigation Links Pill Container */}
+          <nav className="hidden lg:flex items-center gap-1 bg-white/80 backdrop-blur-sm border border-[#E6EAF3] rounded-full px-3 py-1.5 shadow-sm">
             {navLinks.map((link) => {
-              const isCurrent = activePage === 'all-projects'
-                ? link.id === 'all-projects'
-                : activeSection === link.id;
+              const isCurrent = activePage === 'home' && activeSection === link.id;
 
               return (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  onClick={(e) => {
-                    if (link.onClick) {
-                      link.onClick();
-                    }
-                  }}
-                  className={`text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all duration-200 ${
+                <button
+                  key={link.id}
+                  onClick={link.action}
+                  className={`text-xs font-bold px-4 py-1.5 rounded-full transition-all duration-200 cursor-pointer ${
                     isCurrent 
-                      ? 'bg-palette-navy text-white shadow-sm scale-105' 
-                      : 'text-palette-text-body hover:text-palette-navy hover:bg-slate-100'
+                      ? 'bg-[#11145C] text-white shadow-sm' 
+                      : 'text-[#27324A] hover:text-[#11145C] hover:bg-[#F5F7FC]'
                   }`}
                 >
                   {link.label}
-                </a>
+                </button>
               );
             })}
           </nav>
 
-          {/* Right Action Button (Hire Me ↗) */}
-          <div className="hidden md:flex items-center gap-3">
+          {/* Right Action: Let's Talk Button */}
+          <div className="hidden sm:flex items-center gap-3">
             <a
               href="#contact"
-              onClick={() => {
+              onClick={(e) => {
+                e.preventDefault();
                 setActivePage('home');
                 setActiveSection('contact');
+                const el = document.getElementById('contact');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-bold text-white bg-palette-navy hover:bg-palette-indigo transition-all duration-200 shadow-md shadow-palette-navy/10 hover:shadow-lg hover:-translate-y-0.5"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-xs font-bold text-white bg-[#16C7B5] hover:bg-[#13b4a4] transition-all duration-200 shadow-md shadow-[#16C7B5]/25 hover:shadow-lg hover:-translate-y-0.5"
             >
-              <span>Hire me</span>
-              <ArrowUpRight className="w-4 h-4 text-palette-teal" />
+              <span>Let's Talk</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </a>
           </div>
 
-          {/* Mobile Hamburger Toggle */}
-          <div className="md:hidden flex items-center">
+          {/* Mobile Menu Button */}
+          <div className="lg:hidden flex items-center">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-full text-palette-navy hover:bg-slate-100 transition-colors"
+              className="p-2 rounded-full text-[#11145C] hover:bg-[#E6EAF3]/50 transition-colors focus:outline-none"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -204,29 +203,26 @@ export default function Navbar({ activePage, setActivePage }) {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-b border-palette-border px-6 pt-4 pb-6 space-y-3 shadow-xl animate-fade-in">
-          <div className="flex flex-col space-y-2">
+        <div className="lg:hidden bg-white/95 backdrop-blur-md border-b border-[#E6EAF3] px-6 pt-4 pb-6 space-y-2 shadow-xl">
+          <div className="flex flex-col space-y-1">
             {navLinks.map((link) => {
-              const isCurrent = activePage === 'all-projects'
-                ? link.id === 'all-projects'
-                : activeSection === link.id;
+              const isCurrent = activePage === 'home' && activeSection === link.id;
 
               return (
-                <a
-                  key={link.label}
-                  href={link.href}
+                <button
+                  key={link.id}
                   onClick={() => {
-                    if (link.onClick) link.onClick();
+                    link.action();
                     setMobileMenuOpen(false);
                   }}
-                  className={`text-sm font-semibold px-3 py-2 rounded-lg transition-colors ${
+                  className={`text-left text-sm font-bold px-4 py-2.5 rounded-xl transition-colors cursor-pointer ${
                     isCurrent
-                      ? 'bg-palette-navy text-white font-bold'
-                      : 'text-palette-navy hover:bg-slate-100'
+                      ? 'bg-[#11145C] text-white'
+                      : 'text-[#27324A] hover:bg-[#F5F7FC]'
                   }`}
                 >
                   {link.label}
-                </a>
+                </button>
               );
             })}
             <div className="pt-2">
@@ -236,11 +232,13 @@ export default function Navbar({ activePage, setActivePage }) {
                   setActivePage('home');
                   setActiveSection('contact');
                   setMobileMenuOpen(false);
+                  const el = document.getElementById('contact');
+                  if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold text-white bg-palette-navy hover:bg-palette-indigo shadow-md"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold text-white bg-[#16C7B5] hover:bg-[#13b4a4] shadow-md shadow-[#16C7B5]/20"
               >
-                <span>Hire me</span>
-                <ArrowUpRight className="w-4 h-4 text-palette-teal" />
+                <span>Let's Talk</span>
+                <ArrowRight className="w-4 h-4" />
               </a>
             </div>
           </div>

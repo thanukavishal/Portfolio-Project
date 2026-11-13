@@ -1,5 +1,5 @@
-import thanukaPhoto01 from '../assets/Thanuka_vishal_01.png';
-import thanukaPhoto02 from '../assets/Thanuka_vishal_02.jpg';
+import thanukaPhoto01 from '../assets/Thanuka_vishal.png';
+const thanukaPhoto02 = thanukaPhoto01;
 
 export const personalInfo = {
   name: "Thanuka Vishal",
@@ -248,10 +248,19 @@ export const marqueeItems = [
 
 export const testimonials = [
   {
+    quote: "Thanuka is a dedicated developer who delivers high-quality work. His problem-solving skills and creativity made our project a great success.",
+    author: "Rashmika Perera",
+    role: "Project Teammate",
+    institution: "Full-Stack Project Collaboration",
+    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+    rating: 5
+  },
+  {
     quote: "Thanuka brings exceptional clarity and dedication to every software engineering endeavor. His ability to bridge theoretical computer science concepts with clean, functional code is truly commendable.",
     author: "Academic Faculty & Project Mentor",
     role: "Department of Computer Science",
     institution: "University of Peradeniya",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
     rating: 5
   },
   {
@@ -259,46 +268,8 @@ export const testimonials = [
     author: "Executive Committee Member",
     role: "Leadership Board",
     institution: "Leo Club of UoP",
-    rating: 5
-  },
-  {
-    quote: "Thanuka transformed our publication media with striking typographic hierarchy and modern visual branding. He delivers under tight deadlines with absolute reliability.",
-    author: "Editorial Lead",
-    role: "Publications Committee",
-    institution: "Vibhava Literary Association",
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
     rating: 5
   }
 ];
 
-export const blogPosts = [
-  {
-    id: "omr-deep-dive",
-    title: "Behind the Scenes of Optical Music Recognition with OpenCV",
-    category: "Computer Vision",
-    date: "14 Feb, 2026",
-    author: "Thanuka Vishal",
-    image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=700&q=80",
-    readTime: "5 min read",
-    snippet: "How morphology, staff line removal, and spatial pitch-mapping translate scanned sheet music scores into playable MIDI files."
-  },
-  {
-    id: "mern-tuition-system",
-    title: "Architecting LuminaLearn: Tuition Management with the MERN Stack",
-    category: "Full-Stack Dev",
-    date: "02 Jan, 2026",
-    author: "Thanuka Vishal",
-    image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=700&q=80",
-    readTime: "6 min read",
-    snippet: "Designing atomic MongoDB update operations and JWT role-based security to handle high-throughput student check-ins."
-  },
-  {
-    id: "design-systems-devs",
-    title: "Bridging Engineering and UI/UX: Design Systems for Developers",
-    category: "Design Systems",
-    date: "18 Nov, 2025",
-    author: "Thanuka Vishal",
-    image: "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=700&q=80",
-    readTime: "4 min read",
-    snippet: "Why software engineers benefit from mastering visual balance, typographic scales, and Figma prototyping workflows."
-  }
-];

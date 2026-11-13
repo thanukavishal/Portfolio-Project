@@ -9,7 +9,6 @@ import AllProjectsPage from './components/AllProjectsPage';
 import Marquee from './components/Marquee';
 import Testimonials from './components/Testimonials';
 import DiscussProject from './components/DiscussProject';
-import BlogSection from './components/BlogSection';
 import Footer from './components/Footer';
 import ProjectModal from './components/ProjectModal';
 
@@ -44,7 +43,6 @@ export default function App() {
           <Hero onExploreProjects={handleNavigateProjects} />
           <Services onSelectService={handleNavigateProjects} />
           <Experience />
-          <WhyHireMe />
           <Projects 
             onOpenCaseStudy={(proj) => setActiveProject(proj)} 
             onNavigateAllProjects={() => {
@@ -52,10 +50,8 @@ export default function App() {
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           />
-          <Marquee />
           <Testimonials />
           <DiscussProject />
-          <BlogSection />
         </main>
       ) : (
         <main>

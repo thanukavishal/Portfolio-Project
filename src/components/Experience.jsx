@@ -1,61 +1,135 @@
-import React from 'react';
-import { experienceData } from '../data/portfolioData';
-import { Briefcase } from 'lucide-react';
+import React, { useState } from 'react';
+import { Download, GraduationCap, Award, Users, Check } from 'lucide-react';
+import WhyHireMe from './WhyHireMe';
 
 export default function Experience() {
+  const [downloadSuccess, setDownloadSuccess] = useState(false);
+
+  const handleResumeDownload = () => {
+    // Generate clean printable resume trigger
+    setDownloadSuccess(true);
+    setTimeout(() => {
+      window.print();
+      setDownloadSuccess(false);
+    }, 400);
+  };
+
+  const timelineItems = [
+    {
+      id: 1,
+      title: 'LuminaLearn — Full Stack Developer',
+      subtitle: '2025 — Present  |  Project',
+      description: 'Developing a modern LMS platform for real tuition institutes with automated attendance and fees.',
+      icon: GraduationCap,
+      iconBg: 'bg-[#EAF8F7] text-[#16C7B5]',
+    },
+    {
+      id: 2,
+      title: 'University of Peradeniya',
+      subtitle: 'BSc (Hons) Computer Science',
+      description: 'Selected through honours selection interview. Advanced algorithms, CV & systems engineering.',
+      icon: Award,
+      iconBg: 'bg-[#FEF3C7] text-[#D97706]',
+    },
+    {
+      id: 3,
+      title: 'Leo Club UoP — Vice President',
+      subtitle: '2024 — 2025  |  Leadership',
+      description: 'Represented the club and led multiple initiatives, managing university-wide student programs.',
+      icon: Users,
+      iconBg: 'bg-[#EEF2F6] text-[#11145C]',
+    }
+  ];
+
   return (
-    <section id="experience" className="py-24 bg-white relative border-y border-palette-border">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="experience" className="py-20 lg:py-24 bg-[#F5F7FC] relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Title */}
-        <div className="text-center mb-16 space-y-2">
-          <span className="text-xs font-mono uppercase tracking-widest text-palette-teal font-bold">
-            Leadership & Track Record
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-palette-navy tracking-tight">
-            My Work <span className="text-palette-teal">Experience</span>
-          </h2>
-          <div className="w-12 h-1 bg-palette-navy mx-auto rounded-full mt-3" />
-        </div>
-
-        {/* Timeline Matching Reference Style */}
-        <div className="space-y-12 relative">
-          {experienceData.map((item, index) => (
-            <div 
-              key={index}
-              className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start group"
-            >
-              {/* Left Column: Organization & Period */}
-              <div className="md:col-span-4 md:text-right space-y-1">
-                <h3 className="text-base sm:text-lg font-bold text-palette-navy group-hover:text-palette-teal transition-colors">
-                  {item.organization}
-                </h3>
-                <div className="text-xs font-mono text-palette-text-muted font-medium">
-                  {item.period}
-                </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+          
+          {/* Left Column: Journey So Far Timeline (lg:col-span-7) */}
+          <div className="lg:col-span-7 space-y-8 flex flex-col justify-between">
+            
+            {/* Header */}
+            <div className="space-y-3">
+              <div className="inline-flex items-center gap-2">
+                <span className="w-5 h-0.5 bg-[#16C7B5] rounded-full" />
+                <span className="text-xs font-bold text-[#16C7B5] uppercase tracking-wider">
+                  My Experience
+                </span>
               </div>
+              
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#11145C] tracking-tight">
+                Journey So Far
+              </h2>
+              
+              <p className="text-xs sm:text-sm text-[#27324A]/80 max-w-lg leading-relaxed">
+                A blend of professional experience, academic achievements and leadership roles.
+              </p>
 
-              {/* Center Column: Node Dot with Connector */}
-              <div className="hidden md:flex md:col-span-1 justify-center relative self-stretch">
-                <div className="w-5 h-5 rounded-full border-2 border-palette-navy bg-white flex items-center justify-center z-10 group-hover:border-palette-teal group-hover:scale-110 transition-all">
-                  <div className="w-2 h-2 rounded-full bg-palette-navy group-hover:bg-palette-teal" />
-                </div>
-                {index !== experienceData.length - 1 && (
-                  <div className="absolute top-5 bottom-[-48px] w-0.5 bg-slate-200" />
-                )}
-              </div>
-
-              {/* Right Column: Role & Summary Description */}
-              <div className="md:col-span-7 space-y-2 pl-2 md:pl-0">
-                <div className="inline-block text-sm sm:text-base font-bold text-palette-navy">
-                  {item.role}
-                </div>
-                <p className="text-xs sm:text-sm text-palette-text-body leading-relaxed">
-                  {item.description}
-                </p>
+              {/* View Full Resume Button */}
+              <div className="pt-2">
+                <button
+                  onClick={handleResumeDownload}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-[#11145C] bg-white hover:bg-slate-50 border border-[#11145C]/20 shadow-xs hover:shadow-md transition-all cursor-pointer"
+                >
+                  {downloadSuccess ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-600" />
+                      <span>Preparing Resume...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>View Full Resume</span>
+                      <Download className="w-3.5 h-3.5 text-[#16C7B5]" />
+                    </>
+                  )}
+                </button>
               </div>
             </div>
-          ))}
+
+            {/* Vertical Timeline */}
+            <div className="relative pl-6 sm:pl-8 space-y-8 my-auto">
+              
+              {/* Continuous vertical connecting line */}
+              <div className="absolute left-[13px] sm:left-[17px] top-3 bottom-3 w-[2px] bg-[#E6EAF3]" />
+
+              {timelineItems.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div key={item.id} className="relative flex items-start gap-4 sm:gap-6 group">
+                    
+                    {/* Timeline Node Icon */}
+                    <div className={`w-7 h-7 sm:w-9 sm:h-9 rounded-full ${item.iconBg} flex items-center justify-center shrink-0 z-10 shadow-xs group-hover:scale-110 transition-transform -ml-3.5 sm:-ml-4.5 border-2 border-white`}>
+                      <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    </div>
+
+                    {/* Content */}
+                    <div className="space-y-1 text-left">
+                      <h3 className="text-sm sm:text-base font-extrabold text-[#11145C] group-hover:text-[#16C7B5] transition-colors">
+                        {item.title}
+                      </h3>
+                      <div className="text-[11px] sm:text-xs font-semibold text-[#16C7B5]">
+                        {item.subtitle}
+                      </div>
+                      <p className="text-xs text-[#27324A]/75 leading-relaxed pt-0.5">
+                        {item.description}
+                      </p>
+                    </div>
+
+                  </div>
+                );
+              })}
+
+            </div>
+
+          </div>
+
+          {/* Right Column: Why Hire Me Card (lg:col-span-5) */}
+          <div className="lg:col-span-5 flex">
+            <WhyHireMe />
+          </div>
+
         </div>
 
       </div>

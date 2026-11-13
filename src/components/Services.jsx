@@ -1,90 +1,115 @@
 import React from 'react';
-import { servicesData } from '../data/portfolioData';
-import { ArrowUpRight, Sparkles, Layers } from 'lucide-react';
+import { ArrowRight, Code2, Cpu, Palette } from 'lucide-react';
 
 export default function Services({ onSelectService }) {
+  const services = [
+    {
+      id: 'fullstack',
+      title: 'Full-Stack Web Development',
+      description: 'Modern, scalable and high-performance web applications built with clean architecture and reactive UI.',
+      icon: Code2,
+      categoryFilter: 'Web Development',
+    },
+    {
+      id: 'ai-vision',
+      title: 'AI & Computer Vision',
+      description: 'Smart solutions with machine learning, automated image recognition pipelines & Optical Music Recognition.',
+      icon: Cpu,
+      categoryFilter: 'AI / ML',
+    },
+    {
+      id: 'uiux-design',
+      title: 'UI/UX & Design Solutions',
+      description: 'Beautiful, accessible, and intuitive user experiences backed by structured design systems and Figma prototypes.',
+      icon: Palette,
+      categoryFilter: 'UI / UX',
+    }
+  ];
+
+  const handleExplore = (filter) => {
+    const el = document.getElementById('projects');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+    if (onSelectService) {
+      onSelectService(filter);
+    }
+  };
+
   return (
-    <section id="services" className="py-20 bg-palette-canvas relative">
+    <section id="services" className="py-20 lg:py-24 bg-white relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header matching reference */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div className="space-y-1">
-            <span className="text-xs font-mono uppercase tracking-widest text-palette-teal font-bold">
-              Core Capabilities
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-palette-navy tracking-tight">
-              My <span className="text-palette-teal">Services</span>
+        {/* Top Header Grid: Left title + CTA, Right text */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 lg:mb-14">
+          
+          <div className="lg:col-span-8 space-y-3">
+            <div className="inline-flex items-center gap-2">
+              <span className="w-5 h-0.5 bg-[#16C7B5] rounded-full" />
+              <span className="text-xs font-bold text-[#16C7B5] uppercase tracking-wider">
+                My Services
+              </span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#11145C] tracking-tight">
+              What I Do Best
             </h2>
+            <p className="text-sm sm:text-base text-[#27324A]/80 max-w-xl">
+              I offer a range of services to help you build, design and innovate modern digital products.
+            </p>
           </div>
 
-          <p className="text-sm text-palette-text-body max-w-md leading-relaxed">
-            Delivering high-performance software engineering, computer vision solutions, and clean user-centered design systems.
-          </p>
+          <div className="lg:col-span-4 flex lg:justify-end">
+            <button
+              onClick={() => handleExplore('All')}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold text-white bg-[#11145C] hover:bg-[#181e6e] shadow-md shadow-[#11145C]/15 transition-all hover:scale-105 cursor-pointer"
+            >
+              <span>Explore All</span>
+              <ArrowRight className="w-4 h-4 text-[#16C7B5]" />
+            </button>
+          </div>
+
         </div>
 
-        {/* 3 Interactive Cards matching PDF reference */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {servicesData.map((service, index) => (
-            <div
-              key={service.id}
-              className="bg-white rounded-3xl p-6 border border-palette-border shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group"
-            >
-              {/* Card Title & Category */}
-              <div className="space-y-2 mb-4">
-                <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-palette-teal-soft text-palette-teal font-bold">
-                  {service.category}
-                </span>
-                <h3 className="text-xl font-extrabold text-palette-navy group-hover:text-palette-teal transition-colors">
-                  {service.title}
-                </h3>
-                <p className="text-xs text-palette-text-body leading-relaxed line-clamp-2">
-                  {service.description}
-                </p>
-              </div>
+        {/* 3 Modern Service Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          {services.map((service) => {
+            const Icon = service.icon;
+            return (
+              <div
+                key={service.id}
+                onClick={() => handleExplore(service.categoryFilter)}
+                className="bg-white rounded-2xl p-7 border border-[#E6EAF3] shadow-sm hover:shadow-xl hover:border-[#16C7B5]/40 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
+              >
+                <div>
+                  {/* Service Icon Container */}
+                  <div className="w-12 h-12 rounded-xl bg-[#EAF8F7] text-[#16C7B5] flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-[#16C7B5] group-hover:text-white transition-all duration-300">
+                    <Icon className="w-6 h-6" />
+                  </div>
 
-              {/* Preview Window Mockup */}
-              <div className="relative rounded-2xl overflow-hidden aspect-[4/3] bg-slate-100 border border-slate-200 shadow-inner my-4 group-hover:scale-[1.02] transition-transform duration-300">
-                <img
-                  src={service.mockupImg}
-                  alt={service.title}
-                  className="w-full h-full object-cover object-center"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-palette-navy/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </div>
+                  {/* Service Title */}
+                  <h3 className="text-xl font-extrabold text-[#11145C] tracking-tight mb-2.5 group-hover:text-[#16C7B5] transition-colors">
+                    {service.title}
+                  </h3>
 
-              {/* Card Bottom: Tags and Circular Arrow Button ↗ */}
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
-                <div className="flex flex-wrap gap-1.5">
-                  {service.tags.slice(0, 3).map((tag, tIdx) => (
-                    <span
-                      key={tIdx}
-                      className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-slate-100 text-palette-navy font-medium"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                  {/* Service Description */}
+                  <p className="text-xs sm:text-sm text-[#27324A]/75 leading-relaxed">
+                    {service.description}
+                  </p>
                 </div>
 
-                {/* Circular Arrow Button matching reference */}
-                <a
-                  href="#projects"
-                  className="w-10 h-10 rounded-full bg-palette-navy text-white flex items-center justify-center shrink-0 group-hover:bg-palette-teal transition-colors shadow-sm"
-                  aria-label={`Explore ${service.title}`}
-                >
-                  <ArrowUpRight className="w-4 h-4 text-white" />
-                </a>
+                {/* Bottom Circular Arrow Button */}
+                <div className="pt-6 mt-6 border-t border-[#F5F7FC] flex justify-end">
+                  <div 
+                    className="w-9 h-9 rounded-full bg-[#F5F7FC] group-hover:bg-[#11145C] text-[#11145C] group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-xs"
+                    aria-label={`Explore ${service.title}`}
+                  >
+                    <ArrowRight className="w-4 h-4 text-[#11145C] group-hover:text-[#16C7B5] transition-colors" />
+                  </div>
+                </div>
+
               </div>
-
-            </div>
-          ))}
-        </div>
-
-        {/* Carousel indicator dots matching reference */}
-        <div className="flex justify-center items-center gap-2 mt-10">
-          <span className="w-6 h-2 rounded-full bg-palette-navy" />
-          <span className="w-2 h-2 rounded-full bg-slate-300" />
-          <span className="w-2 h-2 rounded-full bg-slate-300" />
+            );
+          })}
         </div>
 
       </div>

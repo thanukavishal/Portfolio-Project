@@ -5,14 +5,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    color: #0a0b57;
-    background-color: #f8f9fa;
+    color: #11145C;
+    background-color: #F5F7FC;
   }
 
   body {
-    background-color: #f8f9fa;
-    color: #0a0b57;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #F5F7FC;
+    color: #27324A;
+    font-family: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
   }
 
@@ -21,70 +21,65 @@
     width: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #f1f5f9;
+    background: #F5F7FC;
   }
   ::-webkit-scrollbar-thumb {
-    background: #2b568b;
+    background: #11145C;
     border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #0a0b57;
+    background: #16C7B5;
   }
 }
 
-/* Editorial pill button and badge utilities */
+/* Modern Pill Buttons */
 .pill-btn-navy {
-  background-color: #0a0b57;
+  background-color: #11145C;
   color: #ffffff;
   transition: all 0.25s ease;
 }
 .pill-btn-navy:hover {
-  background-color: #1e2b73;
+  background-color: #181e6e;
   transform: translateY(-1px);
-  box-shadow: 0 10px 20px -5px rgba(10, 11, 87, 0.25);
+  box-shadow: 0 10px 20px -5px rgba(17, 20, 92, 0.25);
 }
 
 .pill-btn-teal {
-  background-color: #33afa5;
+  background-color: #16C7B5;
   color: #ffffff;
   transition: all 0.25s ease;
 }
 .pill-btn-teal:hover {
-  background-color: #2ba096;
+  background-color: #13b4a4;
   transform: translateY(-1px);
-  box-shadow: 0 10px 20px -5px rgba(51, 175, 165, 0.35);
+  box-shadow: 0 10px 20px -5px rgba(22, 199, 181, 0.35);
 }
 
 .pill-btn-outline {
-  border: 1.5px solid #0a0b57;
-  color: #0a0b57;
+  border: 1.5px solid #11145C;
+  color: #11145C;
+  background-color: #ffffff;
   transition: all 0.25s ease;
 }
 .pill-btn-outline:hover {
-  background-color: #0a0b57;
+  background-color: #11145C;
   color: #ffffff;
   transform: translateY(-1px);
 }
 
-/* Arch card frame */
-.arch-frame {
-  border-top-left-radius: 9999px;
-  border-top-right-radius: 9999px;
-  border-bottom-left-radius: 2rem;
-  border-bottom-right-radius: 2rem;
-}
-
-/* Curved dark container */
-.curved-dark-section {
-  background: #0a0b57;
-  border-radius: 2.5rem;
-}
-
-/* Card hover lift */
-.card-hover {
+/* Modern Card Style */
+.modern-card {
+  background-color: #ffffff;
+  border: 1px solid #E6EAF3;
+  border-radius: 1.25rem;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.card-hover:hover {
+.modern-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 35px -10px rgba(10, 11, 87, 0.08);
+  box-shadow: 0 20px 30px -10px rgba(17, 20, 92, 0.08);
+}
+
+/* Script accent font styling */
+.font-script {
+  font-family: 'Caveat', cursive, sans-serif;
 }
