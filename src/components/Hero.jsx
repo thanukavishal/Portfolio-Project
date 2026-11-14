@@ -74,16 +74,16 @@ export default function Hero({ onExploreProjects }) {
   ];
 
   return (
-    <section id="home" className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden bg-[#F5F7FC]">
+    <section id="home" className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden bg-[#080B1A]">
       
       {/* Subtle organic background lines and ambient glow */}
-      <div className="absolute top-10 right-0 w-[600px] h-[600px] bg-[#16C7B5]/8 rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="absolute bottom-10 left-0 w-[500px] h-[500px] bg-[#11145C]/5 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className="absolute top-10 right-0 w-[600px] h-[600px] bg-[#16C7B5]/10 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className="absolute bottom-10 left-0 w-[500px] h-[500px] bg-[#13193A]/30 rounded-full blur-3xl pointer-events-none -z-10" />
 
       {/* Decorative clean contour lines */}
       <svg className="absolute top-20 right-10 w-[700px] h-[600px] opacity-25 pointer-events-none -z-10" viewBox="0 0 700 600" fill="none">
         <path d="M50 300C120 180 280 120 450 160C620 200 680 350 640 480C600 610 400 650 250 580" stroke="#16C7B5" strokeWidth="1.5" strokeDasharray="4 6" />
-        <path d="M150 250C220 150 350 100 500 130C650 160 700 300 680 430" stroke="#11145C" strokeWidth="1" opacity="0.4" />
+        <path d="M150 250C220 150 350 100 500 130C650 160 700 300 680 430" stroke="#1F2752" strokeWidth="1" opacity="0.6" />
       </svg>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -97,24 +97,24 @@ export default function Hero({ onExploreProjects }) {
             {/* Tag Badge: — Hello, I'm */}
             <div className="inline-flex items-center gap-2">
               <span className="w-6 h-0.5 bg-[#16C7B5] rounded-full" />
-              <span className="text-sm font-bold text-[#27324A] tracking-wide">
+              <span className="text-sm font-bold text-slate-300 tracking-wide">
                 Hello, I'm
               </span>
             </div>
 
             {/* Confident, Prominent Headline */}
             <div className="space-y-1">
-              <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-extrabold text-[#11145C] tracking-tight leading-[1.08] font-sans">
+              <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-extrabold text-white tracking-tight leading-[1.08] font-sans">
                 Thanuka Vishal
               </h1>
-              <h2 className="text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-[#11145C] tracking-tight leading-[1.12] font-sans">
+              <h2 className="text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-white tracking-tight leading-[1.12] font-sans">
                 Full-Stack & <br />
                 <span className="text-[#16C7B5]">AI Developer</span>
               </h2>
             </div>
 
             {/* Professional Introduction Paragraph */}
-            <p className="text-base sm:text-lg text-[#27324A]/85 max-w-xl leading-relaxed pt-1">
+            <p className="text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed pt-1">
               I build innovative web applications, explore the power of AI, and turn creative ideas into impactful solutions.
             </p>
 
@@ -122,15 +122,15 @@ export default function Hero({ onExploreProjects }) {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <button
                 onClick={onExploreProjects}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-bold text-white bg-[#11145C] hover:bg-[#181e6e] shadow-lg shadow-[#11145C]/20 hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-bold text-[#080B1A] bg-[#16C7B5] hover:bg-[#24E0CC] shadow-lg shadow-[#16C7B5]/25 hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer"
               >
                 <span>View My Work</span>
-                <ArrowRight className="w-4 h-4 text-[#16C7B5]" />
+                <ArrowRight className="w-4 h-4 text-[#080B1A]" />
               </button>
 
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-bold text-[#11145C] bg-white hover:bg-slate-50 border border-[#11145C]/20 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-bold text-white bg-[#0F142D] hover:bg-[#13193A] border border-[#1F2752] shadow-sm hover:shadow-md hover:border-[#16C7B5]/40 hover:-translate-y-0.5 transition-all cursor-pointer"
               >
                 <span>Let's Talk</span>
                 <MessageSquare className="w-4 h-4 text-[#16C7B5]" />
@@ -138,19 +138,19 @@ export default function Hero({ onExploreProjects }) {
             </div>
 
             {/* Compact Technology Stack */}
-            <div className="pt-6 border-t border-[#E6EAF3] max-w-xl">
+            <div className="pt-6 border-t border-[#1F2752] max-w-xl">
               <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
                 {techStack.map((tech, idx) => (
                   <div key={tech.name} className="flex items-center">
                     <div 
-                      className="w-10 h-10 rounded-xl bg-white border border-[#E6EAF3] shadow-xs flex items-center justify-center hover:scale-110 hover:border-[#16C7B5] transition-all cursor-default"
+                      className="w-10 h-10 rounded-xl bg-[#0F142D] border border-[#1F2752] shadow-xs flex items-center justify-center hover:scale-110 hover:border-[#16C7B5] hover:bg-[#13193A] transition-all cursor-default"
                       title={tech.name}
                     >
                       {tech.icon}
                     </div>
                     {/* Subtle divider before design tools */}
                     {idx === 5 && (
-                      <div className="w-[1px] h-6 bg-[#E6EAF3] mx-2 hidden sm:block" />
+                      <div className="w-[1px] h-6 bg-[#1F2752] mx-2 hidden sm:block" />
                     )}
                   </div>
                 ))}
@@ -168,22 +168,22 @@ export default function Hero({ onExploreProjects }) {
                 {/* Outer swirl circle */}
                 <div className="w-[340px] h-[340px] sm:w-[420px] sm:h-[420px] rounded-full bg-gradient-to-tr from-[#16C7B5]/30 via-[#16C7B5]/15 to-transparent blur-sm" />
                 {/* Secondary inner circle */}
-                <div className="absolute w-[280px] h-[280px] sm:w-[350px] sm:h-[350px] rounded-full bg-gradient-to-br from-[#11145C]/10 via-[#16C7B5]/20 to-[#16C7B5]/40" />
+                <div className="absolute w-[280px] h-[280px] sm:w-[350px] sm:h-[350px] rounded-full bg-gradient-to-br from-[#13193A]/40 via-[#16C7B5]/20 to-[#16C7B5]/40" />
                 
                 {/* Swirl stroke vector lines */}
                 <svg className="absolute w-[360px] h-[360px] sm:w-[440px] sm:h-[440px] animate-[spin_60s_linear_infinite]" viewBox="0 0 400 400">
                   <circle cx="200" cy="200" r="180" stroke="#16C7B5" strokeWidth="1.5" strokeDasharray="8 12" opacity="0.6" fill="none" />
-                  <circle cx="200" cy="200" r="140" stroke="#11145C" strokeWidth="1" strokeDasharray="4 8" opacity="0.3" fill="none" />
+                  <circle cx="200" cy="200" r="140" stroke="#1F2752" strokeWidth="1" strokeDasharray="4 8" opacity="0.5" fill="none" />
                 </svg>
               </div>
 
               {/* Minimal floating accent elements */}
               <div className="absolute top-10 right-4 w-3.5 h-3.5 bg-[#16C7B5] rounded-sm rotate-45 shadow-sm shadow-[#16C7B5]/40 animate-pulse z-20" />
-              <div className="absolute bottom-24 left-2 w-2.5 h-2.5 bg-[#11145C] rounded-full opacity-60 z-20" />
+              <div className="absolute bottom-24 left-2 w-2.5 h-2.5 bg-[#16C7B5] rounded-full opacity-60 z-20" />
 
               {/* Handwritten script text accent: "Create. Innovate. Grow." */}
               <div className="absolute top-16 right-[-10px] sm:right-[-25px] z-20 hidden sm:block pointer-events-none select-none">
-                <div className="font-script text-[#11145C] text-2xl sm:text-3xl font-bold leading-tight rotate-[6deg] tracking-wide drop-shadow-sm">
+                <div className="font-script text-slate-100 text-2xl sm:text-3xl font-bold leading-tight rotate-[6deg] tracking-wide drop-shadow-md">
                   Create.<br />
                   Innovate.<br />
                   <span className="text-[#16C7B5]">Grow.</span>
@@ -195,7 +195,7 @@ export default function Hero({ onExploreProjects }) {
                 <img
                   src={portraitImg}
                   alt="Thanuka Vishal - Full-Stack & AI Developer"
-                  className="w-[85%] max-w-[380px] h-auto object-contain drop-shadow-[0_20px_35px_rgba(17,20,92,0.18)] hover:scale-[1.02] transition-transform duration-500"
+                  className="w-[85%] max-w-[380px] h-auto object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.6)] hover:scale-[1.02] transition-transform duration-500"
                   style={{
                     maskImage: 'linear-gradient(to bottom, black 88%, transparent 100%)',
                     WebkitMaskImage: 'linear-gradient(to bottom, black 88%, transparent 100%)'
@@ -204,12 +204,12 @@ export default function Hero({ onExploreProjects }) {
 
                 {/* Floating Base Pill Badge covering the bottom cut */}
                 <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 pointer-events-auto">
-                  <div className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white/95 backdrop-blur-md border border-[#E6EAF3] shadow-lg shadow-[#11145C]/12 hover:shadow-xl hover:scale-105 transition-all duration-300">
+                  <div className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#0F142D]/90 backdrop-blur-md border border-[#1F2752] shadow-xl hover:border-[#16C7B5]/50 hover:scale-105 transition-all duration-300">
                     <span className="relative flex h-2.5 w-2.5">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                       <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
                     </span>
-                    <span className="text-xs sm:text-xs font-extrabold text-[#11145C] tracking-wide whitespace-nowrap">
+                    <span className="text-xs sm:text-xs font-extrabold text-white tracking-wide whitespace-nowrap">
                       Available for Opportunities
                     </span>
                   </div>
@@ -225,7 +225,7 @@ export default function Hero({ onExploreProjects }) {
 
       {/* Smooth bottom curve transition into next section */}
       <div className="absolute bottom-0 left-0 right-0 overflow-hidden leading-none pointer-events-none">
-        <svg className="relative block w-full h-8 sm:h-12 text-white" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <svg className="relative block w-full h-8 sm:h-12 text-[#0B0F24]" viewBox="0 0 1200 120" preserveAspectRatio="none">
           <path d="M0,0 C300,90 900,90 1200,0 L1200,120 L0,120 Z" fill="currentColor"></path>
         </svg>
       </div>

@@ -30,7 +30,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-palette-canvas text-palette-navy font-sans selection:bg-palette-teal/20 selection:text-palette-navy">
+    <div className="min-h-screen bg-[#080B1A] text-slate-100 font-sans selection:bg-[#16C7B5]/30 selection:text-white">
       {/* Navbar with page routing and smooth scrolling */}
       <Navbar 
         activePage={activePage} 

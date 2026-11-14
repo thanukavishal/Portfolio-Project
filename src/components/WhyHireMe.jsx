@@ -30,7 +30,7 @@ export default function WhyHireMe() {
   ];
 
   return (
-    <div className="relative rounded-3xl p-8 bg-gradient-to-br from-[#E6F7F5] via-[#EFF6FC] to-[#F5F7FC] border border-[#D5EBE7] shadow-sm overflow-hidden flex flex-col justify-between">
+    <div className="relative rounded-3xl p-8 bg-gradient-to-br from-[#0F142D] via-[#13193A] to-[#0D122B] border border-[#1F2752] shadow-xl overflow-hidden flex flex-col justify-between">
       
       {/* Decorative top right doodle lines */}
       <div className="absolute top-4 right-4 pointer-events-none opacity-40">
@@ -41,29 +41,29 @@ export default function WhyHireMe() {
       </div>
 
       <div className="space-y-4">
-        <h3 className="text-2xl sm:text-3xl font-extrabold text-[#11145C] tracking-tight">
+        <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
           Why Hire Me?
         </h3>
         
-        <p className="text-xs sm:text-sm text-[#27324A]/80 leading-relaxed max-w-sm">
+        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-sm">
           I bring a mix of technical skills, creativity and a passion for solving real-world problems.
         </p>
       </div>
 
       {/* 2x2 Metric Badges Grid */}
-      <div className="grid grid-cols-2 gap-4 pt-6 mt-6 border-t border-[#16C7B5]/15">
+      <div className="grid grid-cols-2 gap-4 pt-6 mt-6 border-t border-[#1F2752]">
         {highlights.map((item, idx) => {
           const Icon = item.icon;
           return (
             <div key={idx} className="flex items-center gap-3">
-              <div className={`w-9 h-9 rounded-full ${item.color} flex items-center justify-center shrink-0 shadow-xs`}>
+              <div className={`w-9 h-9 rounded-full ${item.color} flex items-center justify-center shrink-0 shadow-sm`}>
                 <Icon className="w-4 h-4" />
               </div>
               <div className="text-left">
-                <div className="text-sm font-extrabold text-[#11145C] leading-none">
+                <div className="text-sm font-extrabold text-white leading-none">
                   {item.title}
                 </div>
-                <div className="text-[11px] text-[#27324A]/70 font-medium mt-0.5">
+                <div className="text-[11px] text-slate-400 font-medium mt-0.5">
                   {item.subtitle}
                 </div>
               </div>

@@ -115,7 +115,7 @@ export default function Navbar({ activePage, setActivePage }) {
     <header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled 
-          ? 'bg-[#F5F7FC]/90 backdrop-blur-md border-b border-[#E6EAF3] py-3.5 shadow-sm' 
+          ? 'bg-[#080B1A]/85 backdrop-blur-md border-b border-[#1F2752] py-3.5 shadow-lg shadow-black/20' 
           : 'bg-transparent py-5'
       }`}
     >
@@ -134,22 +134,22 @@ export default function Navbar({ activePage, setActivePage }) {
             {/* TV Monogram SVG */}
             <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-transparent group-hover:scale-105 transition-transform">
               <svg width="34" height="28" viewBox="0 0 34 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                {/* T bar in Navy */}
-                <path d="M2 5H18" stroke="#11145C" strokeWidth="3.5" strokeLinecap="round" />
-                <path d="M10 5V24" stroke="#11145C" strokeWidth="3.5" strokeLinecap="round" />
+                {/* T bar in White */}
+                <path d="M2 5H18" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round" />
+                <path d="M10 5V24" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round" />
                 {/* V shape with Teal accent */}
                 <path d="M16 5L24 24L32 5" stroke="#16C7B5" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
             <div className="flex flex-col">
-              <span className="font-extrabold text-base sm:text-lg tracking-wider text-[#11145C] font-sans uppercase leading-none">
+              <span className="font-extrabold text-base sm:text-lg tracking-wider text-white font-sans uppercase leading-none">
                 Thanuka <span className="text-[#16C7B5]">Vishal</span>
               </span>
             </div>
           </button>
 
           {/* Desktop Navigation Links Pill Container */}
-          <nav className="hidden lg:flex items-center gap-1 bg-white/80 backdrop-blur-sm border border-[#E6EAF3] rounded-full px-3 py-1.5 shadow-sm">
+          <nav className="hidden lg:flex items-center gap-1 bg-[#0F142D]/90 backdrop-blur-md border border-[#1F2752] rounded-full px-3 py-1.5 shadow-md">
             {navLinks.map((link) => {
               const isCurrent = activePage === 'home' && activeSection === link.id;
 
@@ -159,8 +159,8 @@ export default function Navbar({ activePage, setActivePage }) {
                   onClick={link.action}
                   className={`text-xs font-bold px-4 py-1.5 rounded-full transition-all duration-200 cursor-pointer ${
                     isCurrent 
-                      ? 'bg-[#11145C] text-white shadow-sm' 
-                      : 'text-[#27324A] hover:text-[#11145C] hover:bg-[#F5F7FC]'
+                      ? 'bg-[#16C7B5] text-[#080B1A] shadow-sm' 
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
                   }`}
                 >
                   {link.label}
@@ -180,7 +180,7 @@ export default function Navbar({ activePage, setActivePage }) {
                 const el = document.getElementById('contact');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-xs font-bold text-white bg-[#16C7B5] hover:bg-[#13b4a4] transition-all duration-200 shadow-md shadow-[#16C7B5]/25 hover:shadow-lg hover:-translate-y-0.5"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-xs font-bold text-[#080B1A] bg-[#16C7B5] hover:bg-[#24E0CC] transition-all duration-200 shadow-md shadow-[#16C7B5]/25 hover:shadow-lg hover:-translate-y-0.5"
             >
               <span>Let's Talk</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -191,7 +191,7 @@ export default function Navbar({ activePage, setActivePage }) {
           <div className="lg:hidden flex items-center">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-full text-[#11145C] hover:bg-[#E6EAF3]/50 transition-colors focus:outline-none"
+              className="p-2 rounded-full text-white hover:bg-white/10 transition-colors focus:outline-none"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -203,7 +203,7 @@ export default function Navbar({ activePage, setActivePage }) {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white/95 backdrop-blur-md border-b border-[#E6EAF3] px-6 pt-4 pb-6 space-y-2 shadow-xl">
+        <div className="lg:hidden bg-[#0F142D]/95 backdrop-blur-md border-b border-[#1F2752] px-6 pt-4 pb-6 space-y-2 shadow-2xl">
           <div className="flex flex-col space-y-1">
             {navLinks.map((link) => {
               const isCurrent = activePage === 'home' && activeSection === link.id;
@@ -217,8 +217,8 @@ export default function Navbar({ activePage, setActivePage }) {
                   }}
                   className={`text-left text-sm font-bold px-4 py-2.5 rounded-xl transition-colors cursor-pointer ${
                     isCurrent
-                      ? 'bg-[#11145C] text-white'
-                      : 'text-[#27324A] hover:bg-[#F5F7FC]'
+                      ? 'bg-[#16C7B5] text-[#080B1A]'
+                      : 'text-slate-300 hover:bg-white/5 hover:text-white'
                   }`}
                 >
                   {link.label}
@@ -235,7 +235,7 @@ export default function Navbar({ activePage, setActivePage }) {
                   const el = document.getElementById('contact');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold text-white bg-[#16C7B5] hover:bg-[#13b4a4] shadow-md shadow-[#16C7B5]/20"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold text-[#080B1A] bg-[#16C7B5] hover:bg-[#24E0CC] shadow-md shadow-[#16C7B5]/20"
               >
                 <span>Let's Talk</span>
                 <ArrowRight className="w-4 h-4" />

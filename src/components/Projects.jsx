@@ -28,7 +28,7 @@ export default function Projects({ onOpenCaseStudy, onNavigateAllProjects }) {
   });
 
   return (
-    <section id="projects" className="py-20 lg:py-24 bg-white relative">
+    <section id="projects" className="py-20 lg:py-24 bg-[#0B0F24] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Top Header Bar */}
@@ -43,18 +43,18 @@ export default function Projects({ onOpenCaseStudy, onNavigateAllProjects }) {
               </span>
             </div>
             
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#11145C] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
               Featured Projects
             </h2>
             
-            <p className="text-xs sm:text-sm text-[#27324A]/80 max-w-lg leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-300 max-w-lg leading-relaxed">
               Explore some of my recent work and engineering achievements.
             </p>
 
             <div className="pt-2">
               <button
                 onClick={onNavigateAllProjects}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-[#11145C] hover:bg-[#181e6e] shadow-md shadow-[#11145C]/15 transition-all hover:scale-105 cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-[#0F142D] hover:bg-[#13193A] border border-[#1F2752] hover:border-[#16C7B5]/50 shadow-md transition-all hover:scale-105 cursor-pointer"
               >
                 <span>View All Projects</span>
                 <ArrowRight className="w-4 h-4 text-[#16C7B5]" />
@@ -70,8 +70,8 @@ export default function Projects({ onOpenCaseStudy, onNavigateAllProjects }) {
                 onClick={() => setSelectedCategory(category)}
                 className={`text-xs font-bold px-4 py-2 rounded-full transition-all duration-200 cursor-pointer ${
                   selectedCategory === category
-                    ? 'bg-[#11145C] text-white shadow-sm'
-                    : 'bg-white text-[#27324A] border border-[#E6EAF3] hover:border-[#11145C]/40 hover:bg-[#F5F7FC]'
+                    ? 'bg-[#16C7B5] text-[#080B1A] shadow-md font-extrabold'
+                    : 'bg-[#0F142D] text-slate-300 border border-[#1F2752] hover:border-[#16C7B5]/40 hover:text-white'
                 }`}
               >
                 {category}
@@ -89,11 +89,11 @@ export default function Projects({ onOpenCaseStudy, onNavigateAllProjects }) {
             return (
               <div
                 key={project.id}
-                className="bg-white rounded-2xl border border-[#E6EAF3] overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group"
+                className="bg-[#0F142D] rounded-2xl border border-[#1F2752] overflow-hidden shadow-sm hover:shadow-2xl hover:border-[#16C7B5]/50 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   {/* Project Image Preview with Badge */}
-                  <div className="relative aspect-[16/10] overflow-hidden bg-slate-900">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-slate-950">
                     <img
                       src={project.image}
                       alt={project.title}
@@ -102,16 +102,16 @@ export default function Projects({ onOpenCaseStudy, onNavigateAllProjects }) {
                     
                     {/* Tag badge on top left */}
                     <div className="absolute top-3.5 left-3.5">
-                      <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-[#11145C]/90 backdrop-blur-md text-[#16C7B5] shadow-sm">
+                      <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-[#080B1A]/90 backdrop-blur-md text-[#16C7B5] border border-[#16C7B5]/30 shadow-sm">
                         {badge}
                       </span>
                     </div>
 
                     {/* Case study overlay button */}
-                    <div className="absolute inset-0 bg-[#11145C]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <div className="absolute inset-0 bg-[#080B1A]/75 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                       <button
                         onClick={() => onOpenCaseStudy(project)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold text-white bg-[#16C7B5] hover:bg-[#13b4a4] shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold text-[#080B1A] bg-[#16C7B5] hover:bg-[#24E0CC] shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform cursor-pointer"
                       >
                         <BookOpen className="w-3.5 h-3.5" />
                         <span>Case Study</span>
@@ -123,19 +123,19 @@ export default function Projects({ onOpenCaseStudy, onNavigateAllProjects }) {
                   <div className="p-5 sm:p-6 space-y-2.5">
                     <h3 
                       onClick={() => onOpenCaseStudy(project)}
-                      className="text-lg sm:text-xl font-extrabold text-[#11145C] group-hover:text-[#16C7B5] transition-colors cursor-pointer"
+                      className="text-lg sm:text-xl font-extrabold text-white group-hover:text-[#16C7B5] transition-colors cursor-pointer"
                     >
                       {project.title}
                     </h3>
                     
-                    <p className="text-xs sm:text-sm text-[#27324A]/75 leading-relaxed line-clamp-2">
+                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-2">
                       {project.description}
                     </p>
                   </div>
                 </div>
 
                 {/* Card Footer: Live Demo ↗ and GitHub ↗ */}
-                <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-[#F5F7FC] flex items-center justify-between text-xs font-bold text-[#11145C]">
+                <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-[#1F2752] flex items-center justify-between text-xs font-bold text-slate-300">
                   <a
                     href={project.liveUrl}
                     target="_blank"

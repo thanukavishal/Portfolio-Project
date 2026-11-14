@@ -25,7 +25,7 @@ export default function Footer({ onNavigatePage }) {
   };
 
   return (
-    <footer className="bg-[#0C0E40] text-white pt-14 pb-10 border-t border-white/10 relative overflow-hidden">
+    <footer className="bg-[#050713] text-white pt-14 pb-10 border-t border-[#1F2752] relative overflow-hidden">
       
       {/* Subtle organic bottom curve glow */}
       <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-[600px] h-32 bg-[#16C7B5]/10 rounded-full blur-3xl pointer-events-none" />

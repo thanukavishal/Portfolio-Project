@@ -28,12 +28,12 @@ export default function Testimonials() {
   const current = testimonials[currentIndex];
 
   return (
-    <section className="py-20 lg:py-24 bg-[#F5F7FC] relative">
+    <section className="py-20 lg:py-24 bg-[#080B1A] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Deep Navy Curved Container matching Mockup */}
+        {/* Deep Midnight Curved Container matching Theme */}
         <div 
-          className="relative rounded-[28px] sm:rounded-[36px] bg-[#11145C] text-white p-8 sm:p-12 lg:p-16 shadow-2xl overflow-hidden"
+          className="relative rounded-[28px] sm:rounded-[36px] bg-[#0F142D] border border-[#1F2752] text-white p-8 sm:p-12 lg:p-16 shadow-2xl overflow-hidden"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
@@ -64,14 +64,14 @@ export default function Testimonials() {
               <div className="flex items-center gap-3 pt-3">
                 <button
                   onClick={prev}
-                  className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#16C7B5] text-white flex items-center justify-center border border-white/15 transition-all duration-200 cursor-pointer"
+                  className="w-10 h-10 rounded-full bg-white/5 hover:bg-[#16C7B5] text-white hover:text-[#080B1A] flex items-center justify-center border border-white/10 transition-all duration-200 cursor-pointer"
                   aria-label="Previous Testimonial"
                 >
                   <ArrowLeft className="w-4 h-4" />
                 </button>
                 <button
                   onClick={next}
-                  className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#16C7B5] text-white flex items-center justify-center border border-white/15 transition-all duration-200 cursor-pointer"
+                  className="w-10 h-10 rounded-full bg-white/5 hover:bg-[#16C7B5] text-white hover:text-[#080B1A] flex items-center justify-center border border-white/10 transition-all duration-200 cursor-pointer"
                   aria-label="Next Testimonial"
                 >
                   <ArrowRight className="w-4 h-4" />
@@ -84,7 +84,7 @@ export default function Testimonials() {
                       key={idx}
                       onClick={() => setCurrentIndex(idx)}
                       className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                        currentIndex === idx ? 'w-6 bg-[#16C7B5]' : 'w-2 bg-white/30 hover:bg-white/50'
+                        currentIndex === idx ? 'w-6 bg-[#16C7B5]' : 'w-2 bg-white/20 hover:bg-white/40'
                       }`}
                       aria-label={`Go to slide ${idx + 1}`}
                     />
