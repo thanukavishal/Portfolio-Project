@@ -1,29 +1,29 @@
 import React from 'react';
-import { ArrowRight, Code2, Cpu, Palette } from 'lucide-react';
+import { ArrowRight, Code2, Palette, Brush } from 'lucide-react';
 
 export default function Services({ onSelectService }) {
   const services = [
     {
       id: 'fullstack',
       title: 'Full-Stack Web Development',
-      description: 'Modern, scalable and high-performance web applications built with clean architecture and reactive UI.',
+      description: 'I provide end-to-end full-stack web development services to create seamless, intuitive, and visually appealing user experiences. My process includes user research, wireframing, prototyping, and usability testing to ensure your product stands out in the market.',
       icon: Code2,
       categoryFilter: 'Web Development',
     },
     {
-      id: 'ai-vision',
-      title: 'AI & Computer Vision',
-      description: 'Smart solutions with machine learning, automated image recognition pipelines & Optical Music Recognition.',
-      icon: Cpu,
-      categoryFilter: 'AI / ML',
-    },
-    {
       id: 'uiux-design',
       title: 'UI/UX & Design Solutions',
-      description: 'Beautiful, accessible, and intuitive user experiences backed by structured design systems and Figma prototypes.',
+      description: 'I provide end-to-end UI/UX design services to create seamless, intuitive, and visually appealing user experiences. My process includes user research, wireframing, prototyping, and usability testing to ensure your product stands out in the market.',
       icon: Palette,
       categoryFilter: 'UI / UX',
-    }
+    },
+    {
+      id: 'graphicdesign',
+      title: 'Graphic Designing',
+      description: 'I offer professional graphic design services to help you create visually stunning and impactful designs for your brand. My services include logo design, branding, marketing materials, social media graphics, and more.',
+      icon: Brush,
+      categoryFilter: 'Graphic Design',
+    },
   ];
 
   const handleExplore = (filter) => {
@@ -39,13 +39,12 @@ export default function Services({ onSelectService }) {
   return (
     <section id="services" className="py-20 lg:py-24 bg-[#0B0F24] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Top Header Grid: Left title + CTA, Right text */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 lg:mb-14">
-          
+
           <div className="lg:col-span-8 space-y-3">
             <div className="inline-flex items-center gap-2">
-              <span className="w-5 h-0.5 bg-[#16C7B5] rounded-full" />
               <span className="text-xs font-bold text-[#16C7B5] uppercase tracking-wider">
                 My Services
               </span>
@@ -54,7 +53,7 @@ export default function Services({ onSelectService }) {
               What I Do Best
             </h2>
             <p className="text-sm sm:text-base text-slate-300 max-w-xl">
-              I offer a range of services to help you build, design and innovate modern digital products.
+              I offer high quality services to help you build, design and innovate modern digital products.
             </p>
           </div>
 
@@ -92,14 +91,14 @@ export default function Services({ onSelectService }) {
                   </h3>
 
                   {/* Service Description */}
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed text-justify">
                     {service.description}
                   </p>
                 </div>
 
                 {/* Bottom Circular Arrow Button */}
                 <div className="pt-6 mt-6 border-t border-[#1F2752] flex justify-end">
-                  <div 
+                  <div
                     className="w-9 h-9 rounded-full bg-white/5 group-hover:bg-[#16C7B5] text-slate-300 group-hover:text-[#080B1A] flex items-center justify-center transition-all duration-300 shadow-xs"
                     aria-label={`Explore ${service.title}`}
                   >

@@ -50,6 +50,15 @@ export default function WhyHireMe() {
         </p>
       </div>
 
+      {/* Visual Illustration */}
+      <div className="my-6 rounded-2xl overflow-hidden border border-[#1F2752] bg-[#0B0F24] shadow-inner">
+        <img
+          src="/assets/why-hire-me.jpg"
+          alt="Software Engineering and AI Visual"
+          className="w-full h-44 sm:h-48 object-cover opacity-90 hover:opacity-100 hover:scale-[1.02] transition-all duration-500"
+        />
+      </div>
+
       {/* 2x2 Metric Badges Grid */}
       <div className="grid grid-cols-2 gap-4 pt-6 mt-6 border-t border-[#1F2752]">
         {highlights.map((item, idx) => {
