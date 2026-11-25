@@ -131,15 +131,13 @@ export default function Navbar({ activePage, setActivePage }) {
             }}
             className="flex items-center gap-2.5 text-left cursor-pointer group focus:outline-none"
           >
-            {/* TV Monogram SVG */}
-            <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-transparent group-hover:scale-105 transition-transform">
-              <svg width="34" height="28" viewBox="0 0 34 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                {/* T bar in White */}
-                <path d="M2 5H18" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round" />
-                <path d="M10 5V24" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round" />
-                {/* V shape with Teal accent */}
-                <path d="M16 5L24 24L32 5" stroke="#16C7B5" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+            {/* Brand Logo */}
+            <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-transparent group-hover:scale-105 transition-transform overflow-hidden">
+              <img
+                src="/assets/Thanuka_Vishal_logo_transparent.png"
+                alt="Thanuka Vishal Logo"
+                className="w-full h-full object-contain"
+              />
             </div>
             <div className="flex flex-col">
               <span className="font-extrabold text-base sm:text-lg tracking-wider text-white font-sans uppercase leading-none">
