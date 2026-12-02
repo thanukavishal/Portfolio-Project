@@ -2,19 +2,18 @@ import React, { useState } from 'react';
 import { Download, Users, Briefcase, GraduationCapIcon } from 'lucide-react';
 import WhyHireMe from './WhyHireMe';
 
-export default function Experience() {
+export default function Experience({ experiences: propExperiences }) {
   const [downloadSuccess, setDownloadSuccess] = useState(false);
 
   const handleResumeDownload = () => {
-    // Generate clean printable resume trigger
+    window.open('./assets/Thanuka_Vishal_CV.pdf', '_blank', 'noopener,noreferrer');
     setDownloadSuccess(true);
     setTimeout(() => {
-      window.print();
       setDownloadSuccess(false);
-    }, 400);
+    }, 1500);
   };
 
-  const timelineItems = [
+  const defaultTimelineItems = [
     {
       id: 1,
       title: 'Jenesais (Pvt) Ltd - Designer',
@@ -40,6 +39,24 @@ export default function Experience() {
       iconBg: 'bg-[#38BDF8]/20 text-[#38BDF8]',
     }
   ];
+
+  const iconOptions = [
+    { icon: Briefcase, iconBg: 'bg-[#16C7B5]/20 text-[#16C7B5]' },
+    { icon: GraduationCapIcon, iconBg: 'bg-[#F59E0B]/20 text-[#F59E0B]' },
+    { icon: Users, iconBg: 'bg-[#38BDF8]/20 text-[#38BDF8]' },
+  ];
+
+  const timelineItems =
+    propExperiences && propExperiences.length > 0
+      ? propExperiences.map((item, idx) => ({
+          id: item._id || item.id || idx,
+          title: item.role ? `${item.organization} - ${item.role}` : item.organization,
+          subtitle: item.period,
+          description: item.description,
+          icon: iconOptions[idx % iconOptions.length].icon,
+          iconBg: iconOptions[idx % iconOptions.length].iconBg,
+        }))
+      : defaultTimelineItems;
 
   return (
     <section id="experience" className="py-20 lg:py-24 bg-[#080B1A] relative">
@@ -69,7 +86,7 @@ export default function Experience() {
               {/* View Full Resume Button */}
               <div className="pt-2">
                 <a
-                  href="https://mega.nz/file/YFkwlQDC#NvzwzK3mPDc2ebCyeHfv2g7wdyeF9ZhlHgaWEuoyAPo"
+                  href="./assets/Thanuka_Vishal_CV.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-white bg-[#0F142D] hover:bg-[#13193A] border border-[#1F2752] hover:border-[#16C7B5]/50 shadow-md transition-all cursor-pointer"

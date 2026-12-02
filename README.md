@@ -1,67 +1,52 @@
-# Thanuka Vishal — Personal Portfolio
+# Thanuka Vishal — Portfolio
 
-> **Computer Science Undergraduate @ University of Peradeniya**  
-> *Full-Stack Developer • AI/ML Enthusiast • Designer*
+Full-stack personal portfolio built with **React**, **Vite**, **Tailwind CSS**, **Express**, and **MongoDB Atlas**, featuring a hidden password-protected admin dashboard for managing content.
 
-A fast, responsive, modern single-page developer portfolio website with interactive project case studies, structured skill domains, and leadership timeline.
+## Features
 
----
+- **Dynamic Portfolio Sections**: Services, Experience, Featured & All Projects (with detailed Case Studies), and Testimonials fetched from MongoDB.
+- **Hidden Admin Dashboard**: Accessible only via `/admin` or `#admin` (no visible login button on the public site), protected by password + JWT authentication.
+- **Full CRUD Management**: Add, edit, and delete Services, Experience, Projects (including Case Study details & Featured toggle), and Testimonials.
+- **Resume Viewer**: Direct CV preview/download from `public/assets/Thanuka_Vishal_CV.pdf`.
 
-## 🌟 Portfolio Highlights
+## Local Setup
 
-- **Hero Section**: Two-column layout featuring bio, quick actions ([View Projects], [Download CV]), social links, and an interactive developer status card.
-- **"Currently" Live Status Bar**: Dynamic live pills displaying current degree pursuit at UoP, full-stack development, AI/CV research, and internship availability.
-- **About Me**: Concise story narrative + 4 quick-scan info cards (*Education*, *Focus*, *Creative*, *Approach*).
-- **Featured Projects**:
-  - **LuminaLearn** — Smart Tuition & Institute Management System (MERN Stack)
-  - **OMR → Sheet Music to MIDI** — Computer Vision & Audio Synthesis Pipeline (Python & OpenCV)
-  - **CampusSphere Hub** — Academic Resource & Collaboration Platform (React & Express)
-  - **Design Systems** — Digital identity, branding, and UI systems (Figma & Photoshop)
-- **Interactive Project Case Studies**: Click any project's **Case Study** button to review *The Problem*, *The Solution*, *Personal Contributions*, *System Architecture*, *Key Features*, and *Results*.
-- **Technical Skills**: Visually divided by domains (Programming, Web Dev, Databases, AI/CV, Tools & Design) without fake percentage bars.
-- **Experience & Leadership Timeline**: Leo Club UoP (Vice President), Vibhava Literary Association (Lead Designer), Road to Rights (Volunteer Designer).
-- **Education**: University of Peradeniya (BSc Hons Computer Science) & Kingswood College Kandy.
-- **Resume & Contact**: Direct email copy, interactive message form, and social channels.
-
----
-
-## 🛠️ Tech Stack
-
-- **Framework**: React 18
-- **Tooling**: Vite
-- **Styling**: Tailwind CSS & Glassmorphism design system
-- **Icons**: Lucide React
-
----
-
-## 🚀 Getting Started Locally
-
+### 1. Frontend
 ```bash
-# 1. Clone the repository
-git clone https://github.com/thanukavishal/Portfolio-Project.git
-
-# 2. Navigate to project folder
-cd Portfolio-Project
-
-# 3. Install dependencies
 npm install
-
-# 4. Start local development server
 npm run dev
 ```
 
-The app will run at `http://localhost:3000/`.
-
-### Building for Production
-
+### 2. Backend (`server/`)
 ```bash
-npm run build
+cd server
+npm install
 ```
 
-This outputs static, optimized production bundles into the `dist/` folder ready for deployment on GitHub Pages, Vercel, or Netlify.
+Create `server/.env` (never commit this file):
+```env
+MONGODB_URI=your_mongodb_atlas_connection_string
+PORT=5000
+JWT_SECRET=your_jwt_secret
+ADMIN_PASSWORD=your_admin_password
+```
 
----
+Seed the database (optional, after whitelisting your IP in MongoDB Atlas):
+```bash
+npm run seed
+```
 
-## 📄 License
+Start the backend server:
+```bash
+npm run dev
+```
 
-MIT © [Thanuka Vishal](https://github.com/thanukavishal)
+## Admin Access
+
+Navigate to `http://localhost:3000/admin` (or `https://your-domain.vercel.app/admin`) and log in with your `ADMIN_PASSWORD`.
+
+## Deploying to Vercel
+
+1. Push this repository to GitHub (`.env` and `server/.env` are excluded via `.gitignore`).
+2. Add your environment variables (`MONGODB_URI`, `JWT_SECRET`, `ADMIN_PASSWORD`, `VITE_API_URL`) in the **Vercel Project Settings → Environment Variables**.
+3. Deploy from your GitHub repository.

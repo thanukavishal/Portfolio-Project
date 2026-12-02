@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { featuredProjects } from '../data/portfolioData';
 import { ArrowRight, ExternalLink, Github, BookOpen } from 'lucide-react';
 
-export default function Projects({ onOpenCaseStudy, onNavigateAllProjects }) {
+export default function Projects({ onOpenCaseStudy, onNavigateAllProjects, projects: propProjects }) {
   const [selectedCategory, setSelectedCategory] = useState('All');
 
   const categories = ['All', 'Web Development', 'AI / ML', 'UI / UX'];
@@ -13,7 +13,10 @@ export default function Projects({ onOpenCaseStudy, onNavigateAllProjects }) {
     'campussphere': 'Web App'
   };
 
-  const filteredProjects = featuredProjects.filter(project => {
+  const sourceProjects =
+    propProjects && propProjects.length > 0 ? propProjects : featuredProjects;
+
+  const filteredProjects = sourceProjects.filter(project => {
     if (selectedCategory === 'All') return true;
     if (selectedCategory === 'Web Development') {
       return project.category.includes('MERN') || project.category.includes('Web');

@@ -2,24 +2,27 @@ import React, { useState } from 'react';
 import { sampleProjectsArchive } from '../data/portfolioData';
 import { ArrowLeft, ArrowUpRight, Search, BookOpen, Github, ExternalLink, Sparkles } from 'lucide-react';
 
-export default function AllProjectsPage({ onBackToHome, onOpenCaseStudy }) {
+export default function AllProjectsPage({ onBackToHome, onOpenCaseStudy, projects: propProjects }) {
   const [activeFilter, setActiveFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 
   const categories = ['All', 'Full-Stack MERN', 'AI / Computer Vision', 'Full-Stack Web', 'Full-Stack / Template'];
 
-  const filteredProjects = sampleProjectsArchive.filter((proj) => {
+  const sourceProjects =
+    propProjects && propProjects.length > 0 ? propProjects : sampleProjectsArchive;
+
+  const filteredProjects = sourceProjects.filter((proj) => {
     const matchesFilter = activeFilter === 'All' || proj.category.toLowerCase().includes(activeFilter.toLowerCase());
     const matchesSearch = proj.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                          proj.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                          proj.tags.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
+      proj.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      proj.tags.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
     return matchesFilter && matchesSearch;
   });
 
   return (
     <div className="min-h-screen bg-[#080B1A] pt-28 pb-24 animate-fade-in text-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Navigation Breadcrumb / Back Button */}
         <div className="mb-8">
           <button
@@ -46,18 +49,17 @@ export default function AllProjectsPage({ onBackToHome, onOpenCaseStudy }) {
 
         {/* Filter and Search Bar */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-10 pb-6 border-b border-[#1F2752]">
-          
+
           {/* Category Tabs */}
           <div className="flex flex-wrap gap-2 w-full md:w-auto">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveFilter(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                  activeFilter === cat
+                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${activeFilter === cat
                     ? 'bg-[#16C7B5] text-[#080B1A] font-extrabold shadow-md'
                     : 'bg-[#0F142D] text-slate-300 hover:text-white border border-[#1F2752] hover:border-[#16C7B5]/40'
-                }`}
+                  }`}
               >
                 {cat}
               </button>
@@ -165,16 +167,6 @@ export default function AllProjectsPage({ onBackToHome, onOpenCaseStudy }) {
 
             </div>
           ))}
-        </div>
-
-        {/* Ready to add more projects note */}
-        <div className="mt-16 p-6 rounded-2xl bg-[#0F142D] border border-[#16C7B5]/30 text-center space-y-1">
-          <div className="text-sm font-bold text-white">
-            ✦ Expandable Project Architecture
-          </div>
-          <p className="text-xs text-slate-300">
-            New academic and production projects can be added to this gallery by appending entries to <code className="font-mono text-[#16C7B5] font-bold">src/data/portfolioData.js</code>.
-          </p>
         </div>
 
       </div>

@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { testimonials } from '../data/portfolioData';
+import { testimonials as defaultTestimonials } from '../data/portfolioData';
 import { ArrowLeft, ArrowRight, Quote } from 'lucide-react';
 
-export default function Testimonials() {
+export default function Testimonials({ testimonials: propTestimonials }) {
+  const testimonials =
+    propTestimonials && propTestimonials.length > 0 ? propTestimonials : defaultTestimonials;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 

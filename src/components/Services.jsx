@@ -1,8 +1,8 @@
 import React from 'react';
 import { ArrowRight, Code2, Palette, Brush } from 'lucide-react';
 
-export default function Services({ onSelectService }) {
-  const services = [
+export default function Services({ onSelectService, services: propServices }) {
+  const defaultServices = [
     {
       id: 'fullstack',
       title: 'Full-Stack Web Development',
@@ -25,6 +25,14 @@ export default function Services({ onSelectService }) {
       categoryFilter: 'Graphic Design',
     },
   ];
+
+  const iconList = [Code2, Palette, Brush];
+  const services = (propServices && propServices.length > 0 ? propServices : defaultServices).map(
+    (s, idx) => ({
+      ...s,
+      icon: s.icon || iconList[idx % iconList.length],
+    })
+  );
 
   const handleExplore = (filter) => {
     const el = document.getElementById('projects');
