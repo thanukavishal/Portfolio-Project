@@ -30,23 +30,22 @@ export default function Testimonials() {
   return (
     <section className="py-20 lg:py-24 bg-[#080B1A] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Deep Midnight Curved Container matching Theme */}
-        <div 
+        <div
           className="relative rounded-[28px] sm:rounded-[36px] bg-[#0F142D] border border-[#1F2752] text-white p-8 sm:p-12 lg:p-16 shadow-2xl overflow-hidden"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          
+
           {/* Subtle Ambient Radial Glow */}
           <div className="absolute top-0 right-1/4 w-80 h-80 bg-[#16C7B5]/15 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            
+
             {/* Left Column: Heading and Carousel Controls (lg:col-span-5) */}
             <div className="lg:col-span-5 space-y-5">
               <div className="inline-flex items-center gap-2">
-                <span className="w-5 h-0.5 bg-[#16C7B5] rounded-full" />
                 <span className="text-xs font-bold text-[#16C7B5] uppercase tracking-wider">
                   Testimonials
                 </span>
@@ -76,16 +75,15 @@ export default function Testimonials() {
                 >
                   <ArrowRight className="w-4 h-4" />
                 </button>
-                
+
                 {/* Indicator Dots */}
                 <div className="flex items-center gap-1.5 ml-3">
                   {testimonials.map((_, idx) => (
                     <button
                       key={idx}
                       onClick={() => setCurrentIndex(idx)}
-                      className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                        currentIndex === idx ? 'w-6 bg-[#16C7B5]' : 'w-2 bg-white/20 hover:bg-white/40'
-                      }`}
+                      className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${currentIndex === idx ? 'w-6 bg-[#16C7B5]' : 'w-2 bg-white/20 hover:bg-white/40'
+                        }`}
                       aria-label={`Go to slide ${idx + 1}`}
                     />
                   ))}
@@ -95,14 +93,14 @@ export default function Testimonials() {
 
             {/* Right Column: Quote Text & Author (lg:col-span-7) */}
             <div className="lg:col-span-7 relative min-h-[220px] flex flex-col justify-center">
-              
+
               {/* Giant Watermark Quote Icon */}
               <div className="absolute -top-10 -right-2 text-white/5 pointer-events-none select-none">
                 <Quote className="w-32 h-32 rotate-180" />
               </div>
 
               <div key={currentIndex} className="space-y-6 relative z-10 animate-fade-in">
-                
+
                 {/* Quote Text */}
                 <p className="text-base sm:text-xl lg:text-2xl font-medium text-slate-100 leading-relaxed italic">
                   "{current.quote}"

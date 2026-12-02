@@ -30,23 +30,22 @@ export default function Projects({ onOpenCaseStudy, onNavigateAllProjects }) {
   return (
     <section id="projects" className="py-20 lg:py-24 bg-[#0B0F24] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Top Header Bar */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-          
+
           {/* Left: Section tag, Title, Subtitle, and View All button */}
           <div className="space-y-3">
             <div className="inline-flex items-center gap-2">
-              <span className="w-5 h-0.5 bg-[#16C7B5] rounded-full" />
               <span className="text-xs font-bold text-[#16C7B5] uppercase tracking-wider">
                 My Portfolio
               </span>
             </div>
-            
+
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
               Featured Projects
             </h2>
-            
+
             <p className="text-xs sm:text-sm text-slate-300 max-w-lg leading-relaxed">
               Explore some of my recent work and engineering achievements.
             </p>
@@ -68,11 +67,10 @@ export default function Projects({ onOpenCaseStudy, onNavigateAllProjects }) {
               <button
                 key={category}
                 onClick={() => setSelectedCategory(category)}
-                className={`text-xs font-bold px-4 py-2 rounded-full transition-all duration-200 cursor-pointer ${
-                  selectedCategory === category
+                className={`text-xs font-bold px-4 py-2 rounded-full transition-all duration-200 cursor-pointer ${selectedCategory === category
                     ? 'bg-[#16C7B5] text-[#080B1A] shadow-md font-extrabold'
                     : 'bg-[#0F142D] text-slate-300 border border-[#1F2752] hover:border-[#16C7B5]/40 hover:text-white'
-                }`}
+                  }`}
               >
                 {category}
               </button>
@@ -99,7 +97,7 @@ export default function Projects({ onOpenCaseStudy, onNavigateAllProjects }) {
                       alt={project.title}
                       className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                     />
-                    
+
                     {/* Tag badge on top left */}
                     <div className="absolute top-3.5 left-3.5">
                       <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-[#080B1A]/90 backdrop-blur-md text-[#16C7B5] border border-[#16C7B5]/30 shadow-sm">
@@ -121,13 +119,13 @@ export default function Projects({ onOpenCaseStudy, onNavigateAllProjects }) {
 
                   {/* Card Body */}
                   <div className="p-5 sm:p-6 space-y-2.5">
-                    <h3 
+                    <h3
                       onClick={() => onOpenCaseStudy(project)}
                       className="text-lg sm:text-xl font-extrabold text-white group-hover:text-[#16C7B5] transition-colors cursor-pointer"
                     >
                       {project.title}
                     </h3>
-                    
+
                     <p className="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-2">
                       {project.description}
                     </p>
