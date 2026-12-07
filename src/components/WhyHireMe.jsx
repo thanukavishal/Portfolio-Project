@@ -30,32 +30,25 @@ export default function WhyHireMe() {
   ];
 
   return (
-    <div className="relative rounded-3xl p-8 bg-gradient-to-br from-[#0F142D] via-[#13193A] to-[#0D122B] border border-[#1F2752] shadow-xl overflow-hidden flex flex-col justify-between">
-      
-      {/* Decorative top right doodle lines */}
-      <div className="absolute top-4 right-4 pointer-events-none opacity-40">
-        <svg width="60" height="40" viewBox="0 0 60 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M5 25C18 10 35 8 55 5" stroke="#16C7B5" strokeWidth="2" strokeLinecap="round" />
-          <path d="M12 32C24 18 42 16 58 13" stroke="#16C7B5" strokeWidth="1.5" strokeLinecap="round" />
-        </svg>
-      </div>
-
-      <div className="space-y-4">
-        <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+    <div className="relative rounded-2xl p-6 sm:p-7 bg-white/[0.02] border border-white/10 overflow-hidden flex flex-col justify-between">
+      <div className="space-y-2">
+        <p className="font-mono text-[11px] uppercase tracking-widest text-cyan-400">
+          highlights
+        </p>
+        <h3 className="font-display text-2xl font-semibold text-white">
           Why Hire Me?
         </h3>
-        
-        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-sm">
-          I bring a mix of technical skills, creativity and a passion for solving real-world problems.
+        <p className="text-sm text-slate-400 leading-relaxed">
+          I bring a mix of technical depth, UI craft, and a bias for shipping real-world software.
         </p>
       </div>
 
       {/* Visual Illustration */}
-      <div className="my-6 rounded-2xl overflow-hidden border border-[#1F2752] bg-[#0B0F24] shadow-inner">
+      <div className="my-5 rounded-xl overflow-hidden border border-white/10 bg-[#080B1A]">
         <img
           src="/assets/why-hire-me.jpg"
           alt="Software Engineering and AI Visual"
-          className="w-full h-44 sm:h-48 object-cover opacity-90 hover:opacity-100 hover:scale-[1.02] transition-all duration-500"
+          className="w-full h-44 object-cover opacity-90 hover:opacity-100 hover:scale-[1.02] transition-all duration-500"
         />
       </div>
 

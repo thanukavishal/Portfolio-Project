@@ -1,86 +1,87 @@
 import React from 'react';
-import { aboutCards, personalInfo } from '../data/portfolioData';
-import { GraduationCap, Terminal, Palette, Compass } from 'lucide-react';
-
-const iconMap = {
-  GraduationCap: GraduationCap,
-  Terminal: Terminal,
-  Palette: Palette,
-  Compass: Compass,
-};
+import { motion } from 'framer-motion';
+import { personalInfo } from '../data/portfolioData';
+import { useTerminalMode } from '../context/TerminalModeContext';
 
 export default function About() {
+  const { terminalMode } = useTerminalMode();
+  const accent = terminalMode ? 'text-emerald-400' : 'text-cyan-400';
+
   return (
-    <section id="about" className="py-24 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="space-y-2 mb-12">
-          <div className="text-xs font-mono uppercase tracking-widest text-cyan-400 font-semibold">
-            01 / Background
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            About Me
+    <section id="about" className="py-24 px-6 bg-[#050713]/60 border-y border-white/10">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        {/* Left: Personal Bio */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5 }}
+          className="lg:col-span-7 space-y-5"
+        >
+          <p className={`font-mono text-xs uppercase tracking-widest ${accent}`}>
+            05 / about
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white">
+            Engineering with a designer’s eye.
           </h2>
-          <div className="w-12 h-1 bg-cyan-500 rounded-full" />
-        </div>
+          <p className="text-slate-300 leading-relaxed">
+            I’m <span className="text-white font-medium">{personalInfo.name}</span>, a Computer Science undergraduate at the{' '}
+            <span className="text-white font-medium">{personalInfo.university}</span>. I enjoy bridging the gap between
+            intelligent backend systems—like computer vision and AI pipelines—and clean, intuitive interfaces.
+          </p>
+          <p className="text-slate-400 leading-relaxed text-sm">
+            Whether it’s leading student tech initiatives or shipping full-stack web apps, I care about clarity,
+            performance, and building things people genuinely enjoy using.
+          </p>
+        </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
-          {/* Left: Bio Narrative */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="prose prose-invert max-w-none text-slate-300 text-base sm:text-lg leading-relaxed space-y-4">
-              <p>
-                I'm <span className="text-white font-semibold">Thanuka Vishal</span>, a Computer Science undergraduate at the <span className="text-cyan-400 font-medium">University of Peradeniya</span>. I enjoy engineering systems where solid computing foundations intersect with creative design and human intuition.
-              </p>
-              <p>
-                From building robust full-stack platforms using the <span className="text-slate-200 font-mono text-sm bg-slate-800/80 px-1.5 py-0.5 rounded">MERN</span> stack to exploring computer vision algorithms in <span className="text-slate-200 font-mono text-sm bg-slate-800/80 px-1.5 py-0.5 rounded">Python & OpenCV</span>, I focus on building reliable software that solves tangible problems.
-              </p>
-              <p>
-                Beyond code, my active background in graphic design and student leadership as Vice President of the Leo Club enables me to bridge technical implementation with clear visual communication and collaborative team dynamics.
-              </p>
+        {/* Right: Terminal / IDE Photo Frame */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5 }}
+          className="lg:col-span-5"
+        >
+          <div className="group rounded-2xl border border-white/15 bg-[#0A0E24] overflow-hidden shadow-2xl">
+            {/* IDE Window Header */}
+            <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 bg-white/[0.03]">
+              <div className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
+              </div>
+              <span className="font-mono text-[11px] text-slate-400">
+                {terminalMode ? 'whoami.jpg' : 'thanuka.tsx'}
+              </span>
+              <span className="font-mono text-[10px] text-slate-500">UTF-8</span>
             </div>
 
-            {/* Quote / Highlight */}
-            <div className="p-4 rounded-xl bg-slate-900/60 border-l-4 border-cyan-500 border-y border-r border-slate-800 text-sm text-slate-300 italic">
-              "Great software shouldn't just run efficiently under the hood — it must communicate value effortlessly to the people using it."
+            {/* Photo with Duotone-to-Color Hover Reveal */}
+            <div className="relative aspect-[4/4] overflow-hidden bg-[#080B1A]">
+              <img
+                src={personalInfo.portraitImage}
+                alt={personalInfo.name}
+                className="w-full h-full object-cover object-top grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-[1.03] transition-all duration-500"
+              />
+              <div
+                className={`pointer-events-none absolute inset-0 mix-blend-color opacity-35 group-hover:opacity-0 transition-opacity duration-500 ${
+                  terminalMode ? 'bg-emerald-500' : 'bg-cyan-500'
+                }`}
+              />
+            </div>
+
+            {/* Mono Metadata Footer */}
+            <div className="px-4 py-3 border-t border-white/10 bg-[#080B1A] font-mono text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2">
+              <span>
+                role: <span className="text-slate-200">"Full-Stack &amp; AI"</span>
+              </span>
+              <span>
+                status: <span className={accent}>"Open to work"</span>
+              </span>
             </div>
           </div>
-
-          {/* Right: 4 Structured Quick-Scan Cards */}
-          <div className="lg:col-span-7">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {aboutCards.map((card, idx) => {
-                const IconComponent = iconMap[card.icon] || Terminal;
-                return (
-                  <div
-                    key={idx}
-                    className="p-6 rounded-2xl glass-panel glass-panel-hover group relative overflow-hidden"
-                  >
-                    <div className="flex items-start justify-between mb-4">
-                      <div className="p-3 rounded-xl bg-cyan-950/40 border border-cyan-800/40 text-cyan-400 group-hover:scale-110 group-hover:border-cyan-500/60 transition-all duration-300">
-                        <IconComponent className="w-5 h-5" />
-                      </div>
-                      <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
-                        {card.title}
-                      </span>
-                    </div>
-
-                    <h3 className="text-lg font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors">
-                      {card.subtitle}
-                    </h3>
-                    
-                    <p className="text-sm text-slate-400 leading-relaxed">
-                      {card.description}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-        </div>
-
+        </motion.div>
       </div>
     </section>
   );

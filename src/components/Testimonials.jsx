@@ -30,31 +30,21 @@ export default function Testimonials({ testimonials: propTestimonials }) {
   const current = testimonials[currentIndex];
 
   return (
-    <section className="py-20 lg:py-24 bg-[#080B1A] relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Deep Midnight Curved Container matching Theme */}
+    <section className="py-24 px-6 bg-[#080B1A] relative">
+      <div className="max-w-6xl mx-auto">
         <div
-          className="relative rounded-[28px] sm:rounded-[36px] bg-[#0F142D] border border-[#1F2752] text-white p-8 sm:p-12 lg:p-16 shadow-2xl overflow-hidden"
+          className="relative rounded-3xl bg-white/[0.02] border border-white/10 text-white p-8 sm:p-12 lg:p-14 overflow-hidden"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-5 space-y-4">
+              <p className="font-mono text-xs text-cyan-400 uppercase tracking-widest">
+                06 / testimonials
+              </p>
 
-          {/* Subtle Ambient Radial Glow */}
-          <div className="absolute top-0 right-1/4 w-80 h-80 bg-[#16C7B5]/15 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-
-            {/* Left Column: Heading and Carousel Controls (lg:col-span-5) */}
-            <div className="lg:col-span-5 space-y-5">
-              <div className="inline-flex items-center gap-2">
-                <span className="text-xs font-bold text-[#16C7B5] uppercase tracking-wider">
-                  Testimonials
-                </span>
-              </div>
-
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
-                What People Say
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white">
+                What People Say.
               </h2>
 
               <p className="text-xs sm:text-sm text-slate-300 max-w-sm leading-relaxed">

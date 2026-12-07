@@ -1,26 +1,36 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { ArrowRight, Code2, Palette, Brush } from 'lucide-react';
+import { useTerminalMode } from '../context/TerminalModeContext';
 
 export default function Services({ onSelectService, services: propServices }) {
+  const { terminalMode } = useTerminalMode();
+  const accentText = terminalMode ? 'text-emerald-400' : 'text-cyan-400';
+  const accentBg = terminalMode ? 'bg-emerald-400' : 'bg-cyan-400';
+  const accentBorderHover = terminalMode ? 'hover:border-emerald-400/40' : 'hover:border-cyan-400/40';
+
   const defaultServices = [
     {
       id: 'fullstack',
       title: 'Full-Stack Web Development',
-      description: 'I provide end-to-end full-stack web development services to create seamless, intuitive, and visually appealing user experiences. My process includes user research, wireframing, prototyping, and usability testing to ensure your product stands out in the market.',
+      description:
+        'Architecting end-to-end responsive web applications with modern React frontends, resilient REST APIs, and optimized databases.',
       icon: Code2,
       categoryFilter: 'Web Development',
     },
     {
       id: 'uiux-design',
       title: 'UI/UX & Design Solutions',
-      description: 'I provide end-to-end UI/UX design services to create seamless, intuitive, and visually appealing user experiences. My process includes user research, wireframing, prototyping, and usability testing to ensure your product stands out in the market.',
+      description:
+        'Designing clean, accessible user interfaces, component systems, and interactive prototypes that feel effortless to use.',
       icon: Palette,
       categoryFilter: 'UI / UX',
     },
     {
       id: 'graphicdesign',
-      title: 'Graphic Designing',
-      description: 'I offer professional graphic design services to help you create visually stunning and impactful designs for your brand. My services include logo design, branding, marketing materials, social media graphics, and more.',
+      title: 'Brand & Visual Design',
+      description:
+        'Crafting cohesive visual identities, product graphics, and digital assets that communicate clearly and stand out.',
       icon: Brush,
       categoryFilter: 'Graphic Design',
     },
@@ -45,80 +55,73 @@ export default function Services({ onSelectService, services: propServices }) {
   };
 
   return (
-    <section id="services" className="py-20 lg:py-24 bg-[#0B0F24] relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Top Header Grid: Left title + CTA, Right text */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 lg:mb-14">
-
-          <div className="lg:col-span-8 space-y-3">
-            <div className="inline-flex items-center gap-2">
-              <span className="text-xs font-bold text-[#16C7B5] uppercase tracking-wider">
-                My Services
-              </span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
-              What I Do Best
+    <section id="services" className="py-24 px-6 bg-[#080B1A] relative">
+      <div className="max-w-6xl mx-auto">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="space-y-2">
+            <p className={`font-mono text-xs uppercase tracking-widest ${accentText}`}>
+              01 / services
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white">
+              What I Do Best.
             </h2>
-            <p className="text-sm sm:text-base text-slate-300 max-w-xl">
-              I offer high quality services to help you build, design and innovate modern digital products.
+            <p className="text-sm text-slate-400 max-w-xl">
+              High-craft engineering and design to help build, refine, and ship modern digital products.
             </p>
           </div>
 
-          <div className="lg:col-span-4 flex lg:justify-end">
-            <button
-              onClick={() => handleExplore('All')}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold text-white bg-[#0F142D] hover:bg-[#13193A] border border-[#1F2752] hover:border-[#16C7B5]/50 shadow-md transition-all hover:scale-105 cursor-pointer"
-            >
-              <span>Explore All</span>
-              <ArrowRight className="w-4 h-4 text-[#16C7B5]" />
-            </button>
-          </div>
-
+          <button
+            onClick={() => handleExplore('All')}
+            className={`inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs font-medium text-slate-200 bg-white/[0.03] border border-white/15 ${accentBorderHover} hover:text-white transition-all self-start md:self-auto`}
+          >
+            <span>Explore work</span>
+            <ArrowRight className={`w-3.5 h-3.5 ${accentText}`} />
+          </button>
         </div>
 
-        {/* 3 Modern Service Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {services.map((service) => {
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {services.map((service, idx) => {
             const Icon = service.icon;
             return (
-              <div
+              <motion.div
                 key={service.id}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
                 onClick={() => handleExplore(service.categoryFilter)}
-                className="bg-[#0F142D] rounded-2xl p-7 border border-[#1F2752] shadow-sm hover:shadow-2xl hover:border-[#16C7B5]/50 hover:bg-[#13193A] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
+                className={`group rounded-2xl p-6 border border-white/10 bg-white/[0.02] ${accentBorderHover} hover:bg-white/[0.04] transition-all duration-300 flex flex-col justify-between cursor-pointer`}
               >
                 <div>
-                  {/* Service Icon Container */}
-                  <div className="w-12 h-12 rounded-xl bg-[#16C7B5]/12 text-[#16C7B5] flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-[#16C7B5] group-hover:text-[#080B1A] transition-all duration-300">
-                    <Icon className="w-6 h-6" />
+                  <div
+                    className={`w-11 h-11 rounded-xl bg-white/5 border border-white/10 ${accentText} flex items-center justify-center mb-5 group-hover:scale-105 transition-transform`}
+                  >
+                    <Icon className="w-5 h-5" />
                   </div>
 
-                  {/* Service Title */}
-                  <h3 className="text-xl font-extrabold text-white tracking-tight mb-2.5 group-hover:text-[#16C7B5] transition-colors">
+                  <h3 className="font-display text-lg font-semibold text-white mb-2">
                     {service.title}
                   </h3>
 
-                  {/* Service Description */}
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed text-justify">
+                  <p className="text-sm text-slate-400 leading-relaxed">
                     {service.description}
                   </p>
                 </div>
 
-                {/* Bottom Circular Arrow Button */}
-                <div className="pt-6 mt-6 border-t border-[#1F2752] flex justify-end">
+                <div className="pt-5 mt-5 border-t border-white/10 flex items-center justify-between">
+                  <span className="font-mono text-[11px] text-slate-500">
+                    {terminalMode ? `0${idx + 1}.view()` : 'View projects'}
+                  </span>
                   <div
-                    className="w-9 h-9 rounded-full bg-white/5 group-hover:bg-[#16C7B5] text-slate-300 group-hover:text-[#080B1A] flex items-center justify-center transition-all duration-300 shadow-xs"
-                    aria-label={`Explore ${service.title}`}
+                    className={`w-8 h-8 rounded-full bg-white/5 group-hover:${accentBg} text-slate-300 group-hover:text-[#080B1A] flex items-center justify-center transition-colors`}
                   >
-                    <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-[#080B1A] transition-colors" />
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </div>
                 </div>
-
-              </div>
+              </motion.div>
             );
           })}
         </div>
-
       </div>
     </section>
   );

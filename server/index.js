@@ -188,5 +188,13 @@ app.get('/', (req, res) => {
   });
 });
 
+// Start local HTTP server when not running in Vercel serverless
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => {
+    console.log(`Server listening on http://localhost:${PORT}`);
+  });
+}
+
 // Export Express app for Vercel
 export default app;

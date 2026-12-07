@@ -1,22 +1,31 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { featuredProjects } from '../data/portfolioData';
 import { ArrowRight, ExternalLink, Github, BookOpen } from 'lucide-react';
+import { useTerminalMode } from '../context/TerminalModeContext';
 
 export default function Projects({ onOpenCaseStudy, onNavigateAllProjects, projects: propProjects }) {
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const { terminalMode } = useTerminalMode();
+
+  const accentText = terminalMode ? 'text-emerald-400' : 'text-cyan-400';
+  const accentPill = terminalMode
+    ? 'bg-emerald-400 text-[#080B1A]'
+    : 'bg-cyan-400 text-[#080B1A]';
+  const accentBorderHover = terminalMode ? 'hover:border-emerald-400/40' : 'hover:border-cyan-400/40';
 
   const categories = ['All', 'Web Development', 'AI / ML', 'UI / UX'];
 
   const projectBadgeMap = {
-    'luminalearn': 'MERN',
+    luminalearn: 'MERN',
     'omr-to-midi': 'CV',
-    'campussphere': 'Web App'
+    campussphere: 'Web App',
   };
 
   const sourceProjects =
     propProjects && propProjects.length > 0 ? propProjects : featuredProjects;
 
-  const filteredProjects = sourceProjects.filter(project => {
+  const filteredProjects = sourceProjects.filter((project) => {
     if (selectedCategory === 'All') return true;
     if (selectedCategory === 'Web Development') {
       return project.category.includes('MERN') || project.category.includes('Web');
@@ -25,94 +34,89 @@ export default function Projects({ onOpenCaseStudy, onNavigateAllProjects, proje
       return project.category.includes('AI') || project.category.includes('Vision');
     }
     if (selectedCategory === 'UI / UX') {
-      return project.tags.some(t => t.includes('UI') || t.includes('Design') || t.includes('Tailwind'));
+      return project.tags.some(
+        (t) => t.includes('UI') || t.includes('Design') || t.includes('Tailwind')
+      );
     }
     return true;
   });
 
   return (
-    <section id="projects" className="py-20 lg:py-24 bg-[#0B0F24] relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Top Header Bar */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-
-          {/* Left: Section tag, Title, Subtitle, and View All button */}
-          <div className="space-y-3">
-            <div className="inline-flex items-center gap-2">
-              <span className="text-xs font-bold text-[#16C7B5] uppercase tracking-wider">
-                My Portfolio
-              </span>
-            </div>
-
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
-              Featured Projects
+    <section id="projects" className="py-24 px-6 bg-[#050713]/70 border-t border-white/10 relative">
+      <div className="max-w-6xl mx-auto">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div className="space-y-2">
+            <p className={`font-mono text-xs uppercase tracking-widest ${accentText}`}>
+              02 / selected work
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white">
+              Featured Projects.
             </h2>
-
-            <p className="text-xs sm:text-sm text-slate-300 max-w-lg leading-relaxed">
-              Explore some of my recent work and engineering achievements.
+            <p className="text-sm text-slate-400 max-w-lg leading-relaxed">
+              End-to-end products and engineering case studies.
             </p>
 
             <div className="pt-2">
               <button
                 onClick={onNavigateAllProjects}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-[#0F142D] hover:bg-[#13193A] border border-[#1F2752] hover:border-[#16C7B5]/50 shadow-md transition-all hover:scale-105 cursor-pointer"
+                className={`inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs font-medium text-slate-200 bg-white/[0.03] border border-white/15 ${accentBorderHover} hover:text-white transition-all cursor-pointer`}
               >
                 <span>View All Projects</span>
-                <ArrowRight className="w-4 h-4 text-[#16C7B5]" />
+                <ArrowRight className={`w-3.5 h-3.5 ${accentText}`} />
               </button>
             </div>
           </div>
 
-          {/* Right: Category Filter Pills */}
           <div className="flex flex-wrap items-center gap-2">
             {categories.map((category) => (
               <button
                 key={category}
                 onClick={() => setSelectedCategory(category)}
-                className={`text-xs font-bold px-4 py-2 rounded-full transition-all duration-200 cursor-pointer ${selectedCategory === category
-                    ? 'bg-[#16C7B5] text-[#080B1A] shadow-md font-extrabold'
-                    : 'bg-[#0F142D] text-slate-300 border border-[#1F2752] hover:border-[#16C7B5]/40 hover:text-white'
-                  }`}
+                className={`text-xs font-mono px-4 py-1.5 rounded-full transition-all duration-200 cursor-pointer ${
+                  selectedCategory === category
+                    ? `${accentPill} font-semibold`
+                    : 'bg-white/[0.03] text-slate-400 border border-white/10 hover:border-white/25 hover:text-white'
+                }`}
               >
                 {category}
               </button>
             ))}
           </div>
-
         </div>
 
-        {/* 3-Column Modern Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {filteredProjects.map((project) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredProjects.map((project, idx) => {
             const badge = projectBadgeMap[project.id] || project.category;
 
             return (
-              <div
+              <motion.div
                 key={project.id}
-                className="bg-[#0F142D] rounded-2xl border border-[#1F2752] overflow-hidden shadow-sm hover:shadow-2xl hover:border-[#16C7B5]/50 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                className={`rounded-2xl border border-white/10 bg-white/[0.02] overflow-hidden ${accentBorderHover} hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group`}
               >
                 <div>
-                  {/* Project Image Preview with Badge */}
-                  <div className="relative aspect-[16/10] overflow-hidden bg-slate-950">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#080B1A]">
                     <img
                       src={project.image}
                       alt={project.title}
                       className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                     />
 
-                    {/* Tag badge on top left */}
-                    <div className="absolute top-3.5 left-3.5">
-                      <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-[#080B1A]/90 backdrop-blur-md text-[#16C7B5] border border-[#16C7B5]/30 shadow-sm">
+                    <div className="absolute top-3 left-3">
+                      <span
+                        className={`font-mono text-[11px] px-2.5 py-1 rounded-full bg-[#080B1A]/90 backdrop-blur-md ${accentText} border border-white/15`}
+                      >
                         {badge}
                       </span>
                     </div>
 
-                    {/* Case study overlay button */}
                     <div className="absolute inset-0 bg-[#080B1A]/75 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                       <button
                         onClick={() => onOpenCaseStudy(project)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold text-[#080B1A] bg-[#16C7B5] hover:bg-[#24E0CC] shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform cursor-pointer"
+                        className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold ${accentPill} shadow-lg cursor-pointer`}
                       >
                         <BookOpen className="w-3.5 h-3.5" />
                         <span>Case Study</span>
@@ -120,28 +124,26 @@ export default function Projects({ onOpenCaseStudy, onNavigateAllProjects, proje
                     </div>
                   </div>
 
-                  {/* Card Body */}
-                  <div className="p-5 sm:p-6 space-y-2.5">
+                  <div className="p-5 space-y-2">
                     <h3
                       onClick={() => onOpenCaseStudy(project)}
-                      className="text-lg sm:text-xl font-extrabold text-white group-hover:text-[#16C7B5] transition-colors cursor-pointer"
+                      className="font-display text-lg font-semibold text-white group-hover:text-white transition-colors cursor-pointer"
                     >
                       {project.title}
                     </h3>
 
-                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-2">
+                    <p className="text-sm text-slate-400 leading-relaxed line-clamp-2">
                       {project.description}
                     </p>
                   </div>
                 </div>
 
-                {/* Card Footer: Live Demo ↗ and GitHub ↗ */}
-                <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-[#1F2752] flex items-center justify-between text-xs font-bold text-slate-300">
+                <div className="px-5 pb-4 pt-3 border-t border-white/10 flex items-center justify-between font-mono text-xs text-slate-400">
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-[#16C7B5] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
                   >
                     <span>Live Demo</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -151,18 +153,16 @@ export default function Projects({ onOpenCaseStudy, onNavigateAllProjects, proje
                     href={project.githubUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-[#16C7B5] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
                   >
                     <span>GitHub</span>
                     <Github className="w-3.5 h-3.5" />
                   </a>
                 </div>
-
-              </div>
+              </motion.div>
             );
           })}
         </div>
-
       </div>
     </section>
   );

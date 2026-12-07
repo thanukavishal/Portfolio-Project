@@ -29,35 +29,20 @@ export default function DiscussProject() {
   };
 
   return (
-    <section id="contact" className="py-20 lg:py-24 bg-[#0B0F24] relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Deep Midnight Card Container */}
-        <div className="relative rounded-[28px] sm:rounded-[36px] bg-[#0F142D] border border-[#1F2752] p-8 sm:p-12 lg:p-16 shadow-xl overflow-hidden">
-          
+    <section id="contact" className="py-24 px-6 bg-[#050713]/70 border-t border-white/10 relative">
+      <div className="max-w-6xl mx-auto">
+        <div className="relative rounded-3xl bg-white/[0.02] border border-white/10 p-8 sm:p-12 lg:p-14 overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
-            {/* Left Column: Form & Heading (lg:col-span-7) */}
             <div className="lg:col-span-7 space-y-6">
-              
               <div className="space-y-2 relative">
-                <span className="text-xs font-bold text-[#16C7B5] uppercase tracking-wider">
-                  Get In Touch
-                </span>
-                
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.15]">
-                  Have an idea? <br />
-                  Let's build something <br />
-                  <span className="text-[#16C7B5]">amazing together.</span>
-                </h2>
+                <p className="font-mono text-xs text-cyan-400 uppercase tracking-widest">
+                  07 / contact
+                </p>
 
-                {/* Playful curved doodle arrow pointing down */}
-                <div className="hidden sm:block absolute -bottom-4 right-10 pointer-events-none opacity-40">
-                  <svg width="70" height="40" viewBox="0 0 70 40" fill="none">
-                    <path d="M5 10C25 5 45 15 50 30" stroke="#16C7B5" strokeWidth="2" strokeLinecap="round" />
-                    <path d="M42 28L51 32L53 22" stroke="#16C7B5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </div>
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-white tracking-tight leading-[1.15]">
+                  Something worth <br />
+                  <span className="text-cyan-400">building together?</span>
+                </h2>
               </div>
 
               {sent && (

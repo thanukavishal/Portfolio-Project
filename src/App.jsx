@@ -1,17 +1,19 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { TerminalModeProvider } from './context/TerminalModeContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import ProofStrip from './components/ProofStrip';
 import Services from './components/Services';
-import Experience from './components/Experience';
-import WhyHireMe from './components/WhyHireMe';
 import Projects from './components/Projects';
-import AllProjectsPage from './components/AllProjectsPage';
-import Marquee from './components/Marquee';
+import HowIWork from './components/HowIWork';
+import Experience from './components/Experience';
+import About from './components/About';
 import Testimonials from './components/Testimonials';
 import DiscussProject from './components/DiscussProject';
 import Footer from './components/Footer';
 import ProjectModal from './components/ProjectModal';
 import AdminDashboard from './components/AdminDashboard';
+import AllProjectsPage from './components/AllProjectsPage';
 import { api } from './api/portfolioApi';
 
 export default function App() {
@@ -86,53 +88,59 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080B1A] text-slate-100 font-sans selection:bg-[#16C7B5]/30 selection:text-white">
-      {/* Navbar with page routing and smooth scrolling */}
-      <Navbar 
-        activePage={activePage} 
-        setActivePage={setActivePage} 
-      />
-
-      {/* Conditional Page Rendering */}
-      {activePage === 'home' ? (
-        <main>
-          <Hero onExploreProjects={handleNavigateProjects} />
-          <Services onSelectService={handleNavigateProjects} services={services} />
-          <Experience experiences={experiences} />
-          <Projects 
-            projects={featuredProjectsList}
-            onOpenCaseStudy={(proj) => setActiveProject(proj)} 
-            onNavigateAllProjects={() => {
-              setActivePage('all-projects');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-          />
-          <Testimonials testimonials={testimonials} />
-          <DiscussProject />
-        </main>
-      ) : (
-        <main>
-          <AllProjectsPage 
-            projects={projects}
-            onBackToHome={() => {
-              setActivePage('home');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            onOpenCaseStudy={(proj) => setActiveProject(proj)}
-          />
-        </main>
-      )}
-
-      {/* Footer matching reference layout without newsletter */}
-      <Footer onNavigatePage={setActivePage} />
-
-      {/* Deep-Dive Case Study Modal */}
-      {activeProject && (
-        <ProjectModal
-          project={activeProject}
-          onClose={() => setActiveProject(null)}
+    <TerminalModeProvider>
+      <div className="min-h-screen bg-[#080B1A] text-slate-100 font-sans selection:bg-cyan-400/30 selection:text-white">
+        <Navbar
+          onNavigateHome={() => {
+            setActivePage('home');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          onNavigateProjects={handleNavigateProjects}
         />
-      )}
-    </div>
+
+        {/* Conditional Page Rendering */}
+        {activePage === 'home' ? (
+          <main>
+            <Hero onNavigateProjects={handleNavigateProjects} />
+            <ProofStrip />
+            <Services onSelectService={handleNavigateProjects} services={services} />
+            <Projects
+              projects={featuredProjectsList}
+              onOpenCaseStudy={(proj) => setActiveProject(proj)}
+              onNavigateAllProjects={() => {
+                setActivePage('all-projects');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
+            <HowIWork />
+            <Experience experiences={experiences} />
+            <About />
+            <Testimonials testimonials={testimonials} />
+            <DiscussProject />
+          </main>
+        ) : (
+          <main>
+            <AllProjectsPage
+              projects={projects}
+              onBackToHome={() => {
+                setActivePage('home');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              onOpenCaseStudy={(proj) => setActiveProject(proj)}
+            />
+          </main>
+        )}
+
+        <Footer onNavigatePage={setActivePage} />
+
+        {/* Deep-Dive Case Study Modal */}
+        {activeProject && (
+          <ProjectModal
+            project={activeProject}
+            onClose={() => setActiveProject(null)}
+          />
+        )}
+      </div>
+    </TerminalModeProvider>
   );
 }
