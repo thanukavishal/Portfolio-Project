@@ -5,80 +5,105 @@ import { useTerminalMode } from '../context/TerminalModeContext';
 
 export default function About() {
   const { terminalMode } = useTerminalMode();
-  const accent = terminalMode ? 'text-emerald-400' : 'text-cyan-400';
+  const accent = terminalMode ? 'text-emerald-400' : 'text-[#24D6C4]';
 
   return (
-    <section id="about" className="py-24 px-6 bg-[#050713]/60 border-y border-white/10">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        {/* Left: Personal Bio */}
+    <section
+      id="about"
+      className="py-28 lg:py-36 px-5 sm:px-6 bg-[#080B14] relative overflow-hidden"
+    >
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        {/* Left 7 Cols: Editorial Story */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.5 }}
-          className="lg:col-span-7 space-y-5"
+          className="lg:col-span-7 space-y-6"
         >
-          <p className={`font-mono text-xs uppercase tracking-widest ${accent}`}>
+          <p className={`font-mono text-xs uppercase tracking-[0.2em] ${accent}`}>
             05 / about
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white">
+
+          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F1F5F9] leading-[1.08]">
             Engineering with a designer’s eye.
           </h2>
-          <p className="text-slate-300 leading-relaxed">
-            I’m <span className="text-white font-medium">{personalInfo.name}</span>, a Computer Science undergraduate at the{' '}
-            <span className="text-white font-medium">{personalInfo.university}</span>. I enjoy bridging the gap between
-            intelligent backend systems—like computer vision and AI pipelines—and clean, intuitive interfaces.
-          </p>
-          <p className="text-slate-400 leading-relaxed text-sm">
-            Whether it’s leading student tech initiatives or shipping full-stack web apps, I care about clarity,
-            performance, and building things people genuinely enjoy using.
-          </p>
+
+          <div className="space-y-4 text-base sm:text-lg text-[#9BA8B8] leading-relaxed">
+            <p>
+              I’m <span className="text-[#F1F5F9] font-medium">{personalInfo.name}</span>, a Computer
+              Science undergraduate at the{' '}
+              <span className="text-[#F1F5F9] font-medium">{personalInfo.university}</span>. My work
+              sits at the intersection of solid backend engineering—like REST APIs and OpenCV computer
+              vision pipelines—and intentional, human-centered interfaces.
+            </p>
+            <p>
+              Beyond coursework and code, leading the{' '}
+              <span className="text-[#F1F5F9] font-medium">Leo Club of UoP</span> as Vice President
+              and directing visual design for university publications taught me how to turn ambiguous
+              ideas into clear execution with real teams.
+            </p>
+          </div>
+
+          {/* Crisp Inline Metadata */}
+          <div className="pt-6 border-t border-[#1B2636] grid grid-cols-2 sm:grid-cols-3 gap-6 font-mono text-xs">
+            <div>
+              <div className="text-[#64748B] uppercase">Location</div>
+              <div className="text-[#F1F5F9] mt-1">{personalInfo.location}</div>
+            </div>
+            <div>
+              <div className="text-[#64748B] uppercase">Degree</div>
+              <div className="text-[#F1F5F9] mt-1">BSc (Hons) CS</div>
+            </div>
+            <div className="col-span-2 sm:col-span-1">
+              <div className="text-[#64748B] uppercase">Availability</div>
+              <div className={`${accent} mt-1`}>Internships &amp; Teams</div>
+            </div>
+          </div>
         </motion.div>
 
-        {/* Right: Terminal / IDE Photo Frame */}
+        {/* Right 5 Cols: Portrait Frame */}
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.55 }}
           className="lg:col-span-5"
         >
-          <div className="group rounded-2xl border border-white/15 bg-[#0A0E24] overflow-hidden shadow-2xl">
-            {/* IDE Window Header */}
-            <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 bg-white/[0.03]">
+          <div className="group rounded-2xl border border-[#1B2636] bg-[#101625] overflow-hidden shadow-2xl">
+            {/* Minimal Technical Header */}
+            <div className="flex items-center justify-between px-4 py-3 border-b border-[#1B2636] bg-[#0B101D]">
               <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#1B2636]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#1B2636]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#24D6C4]" />
               </div>
-              <span className="font-mono text-[11px] text-slate-400">
-                {terminalMode ? 'whoami.jpg' : 'thanuka.tsx'}
+              <span className="font-mono text-[11px] text-[#9BA8B8]">
+                {terminalMode ? 'whoami.png' : 'thanuka_vishal.portrait'}
               </span>
-              <span className="font-mono text-[10px] text-slate-500">UTF-8</span>
+              <span className="font-mono text-[10px] text-[#64748B]">UoP · LK</span>
             </div>
 
-            {/* Photo with Duotone-to-Color Hover Reveal */}
-            <div className="relative aspect-[4/4] overflow-hidden bg-[#080B1A]">
+            {/* Portrait */}
+            <div className="relative aspect-[4/4.2] overflow-hidden bg-[#080B14]">
               <img
                 src={personalInfo.portraitImage}
                 alt={personalInfo.name}
-                className="w-full h-full object-cover object-top grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-[1.03] transition-all duration-500"
+                className="w-full h-full object-cover object-top grayscale contrast-115 group-hover:grayscale-0 group-hover:scale-[1.03] transition-all duration-700"
               />
               <div
-                className={`pointer-events-none absolute inset-0 mix-blend-color opacity-35 group-hover:opacity-0 transition-opacity duration-500 ${
-                  terminalMode ? 'bg-emerald-500' : 'bg-cyan-500'
+                className={`pointer-events-none absolute inset-0 mix-blend-color opacity-25 group-hover:opacity-0 transition-opacity duration-700 ${
+                  terminalMode ? 'bg-emerald-500' : 'bg-[#24D6C4]'
                 }`}
               />
             </div>
 
-            {/* Mono Metadata Footer */}
-            <div className="px-4 py-3 border-t border-white/10 bg-[#080B1A] font-mono text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2">
+            {/* Mono Footer */}
+            <div className="px-4 py-3 border-t border-[#1B2636] bg-[#0B101D] font-mono text-[11px] text-[#9BA8B8] flex items-center justify-between gap-2">
               <span>
-                role: <span className="text-slate-200">"Full-Stack &amp; AI"</span>
+                focus: <span className="text-[#F1F5F9]">Full-Stack &amp; CV</span>
               </span>
-              <span>
-                status: <span className={accent}>"Open to work"</span>
-              </span>
+              <span className={accent}>Kandy, Sri Lanka</span>
             </div>
           </div>
         </motion.div>

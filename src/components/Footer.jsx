@@ -1,13 +1,14 @@
 import React from 'react';
 import { personalInfo } from '../data/portfolioData';
-import { Github, Linkedin, Youtube, Twitter, Instagram, Facebook } from 'lucide-react';
+import { Github, Linkedin, Instagram, Facebook } from 'lucide-react';
 
 export default function Footer({ onNavigatePage }) {
   const navLinks = [
-    { label: 'Home', href: '#home', id: 'home' },
+    { label: 'Work', href: '#projects', id: 'projects' },
+    { label: 'Capabilities', href: '#capabilities', id: 'capabilities' },
+    { label: 'Approach', href: '#approach', id: 'approach' },
+    { label: 'Experience', href: '#experience', id: 'experience' },
     { label: 'About', href: '#about', id: 'about' },
-    { label: 'Services', href: '#services', id: 'services' },
-    { label: 'Portfolio', href: '#projects', id: 'projects' },
     { label: 'Contact', href: '#contact', id: 'contact' },
   ];
 
@@ -16,28 +17,24 @@ export default function Footer({ onNavigatePage }) {
     if (onNavigatePage) {
       onNavigatePage('home');
     }
-    const el = document.getElementById(link.id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    setTimeout(() => {
+      const el = document.getElementById(link.id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }, 50);
   };
 
   return (
-    <footer className="bg-[#050713] text-white pt-14 pb-10 border-t border-[#1F2752] relative overflow-hidden">
-
-      {/* Subtle organic bottom curve glow */}
-      <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-[600px] h-32 bg-[#16C7B5]/10 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
-
+    <footer className="bg-[#060810] text-[#F1F5F9] pt-14 pb-10 border-t border-[#1B2636] relative overflow-hidden">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 relative z-10 space-y-10">
         {/* Main Footer Row */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8 pb-8 border-b border-white/10">
-
-          {/* Left: Brand Logo & Tagline */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8 pb-8 border-b border-[#1B2636]">
+          {/* Brand Logo */}
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl flex items-center justify-center overflow-hidden">
+            <div className="w-9 h-9 rounded-lg bg-[#101625] border border-[#1B2636] flex items-center justify-center p-1.5">
               <img
                 src="/assets/Thanuka_Vishal_logo_transparent.png"
                 alt="Thanuka Vishal Logo"
@@ -45,84 +42,78 @@ export default function Footer({ onNavigatePage }) {
               />
             </div>
             <div>
-              <div className="font-extrabold text-base tracking-wider uppercase leading-none">
-                Thanuka <span className="text-[#16C7B5]">Vishal</span>
+              <div className="font-display font-bold text-base tracking-tight leading-none text-[#F1F5F9]">
+                Thanuka <span className="text-[#24D6C4]">Vishal</span>
               </div>
-              <div className="text-[11px] text-slate-400 font-medium tracking-wide mt-1">
-                Build. Innovate. Grow.
+              <div className="font-mono text-[11px] text-[#9BA8B8] mt-1">
+                Design · Code · Computer Vision
               </div>
             </div>
           </div>
 
-          {/* Center: Nav links */}
-          <nav className="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm font-semibold text-slate-300">
+          {/* Nav Links */}
+          <nav className="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm font-medium text-[#9BA8B8]">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link)}
-                className="hover:text-[#16C7B5] transition-colors cursor-pointer"
+                className="hover:text-[#24D6C4] transition-colors cursor-pointer"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          {/* Right: Follow Me & Social Icons */}
-          <div className="flex items-center gap-4">
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider hidden sm:inline">
-              Follow Me
-            </span>
-            <div className="flex items-center gap-2.5">
-              <a
-                href={personalInfo.github}
-                target="_blank"
-                rel="noreferrer"
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#16C7B5] hover:text-white flex items-center justify-center transition-all duration-200"
-                aria-label="GitHub Profile"
-              >
-                <Github className="w-4 h-4" />
-              </a>
+          {/* Social Icons */}
+          <div className="flex items-center gap-2.5">
+            <a
+              href={personalInfo.github}
+              target="_blank"
+              rel="noreferrer"
+              className="w-9 h-9 rounded-full bg-[#101625] border border-[#1B2636] hover:border-[#24D6C4] hover:text-[#24D6C4] flex items-center justify-center transition-colors"
+              aria-label="GitHub Profile"
+            >
+              <Github className="w-4 h-4" />
+            </a>
 
-              <a
-                href={personalInfo.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#16C7B5] hover:text-white flex items-center justify-center transition-all duration-200"
-                aria-label="LinkedIn Profile"
-              >
-                <Linkedin className="w-4 h-4" />
-              </a>
+            <a
+              href={personalInfo.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="w-9 h-9 rounded-full bg-[#101625] border border-[#1B2636] hover:border-[#24D6C4] hover:text-[#24D6C4] flex items-center justify-center transition-colors"
+              aria-label="LinkedIn Profile"
+            >
+              <Linkedin className="w-4 h-4" />
+            </a>
 
-              <a
-                href="https://instagram.com/thanuka.vishal"
-                target="_blank"
-                rel="noreferrer"
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#16C7B5] hover:text-white flex items-center justify-center transition-all duration-200"
-                aria-label="YouTube Channel"
-              >
-                <Instagram className="w-4 h-4" />
-              </a>
+            <a
+              href="https://instagram.com/thanuka.vishal"
+              target="_blank"
+              rel="noreferrer"
+              className="w-9 h-9 rounded-full bg-[#101625] border border-[#1B2636] hover:border-[#24D6C4] hover:text-[#24D6C4] flex items-center justify-center transition-colors"
+              aria-label="Instagram Profile"
+            >
+              <Instagram className="w-4 h-4" />
+            </a>
 
-              <a
-                href="https://facebook.com/thanuka.vishal"
-                target="_blank"
-                rel="noreferrer"
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#16C7B5] hover:text-white flex items-center justify-center transition-all duration-200"
-                aria-label="Twitter / X Profile"
-              >
-                <Facebook className="w-4 h-4" />
-              </a>
-            </div>
+            <a
+              href="https://facebook.com/thanuka.vishal"
+              target="_blank"
+              rel="noreferrer"
+              className="w-9 h-9 rounded-full bg-[#101625] border border-[#1B2636] hover:border-[#24D6C4] hover:text-[#24D6C4] flex items-center justify-center transition-colors"
+              aria-label="Facebook Profile"
+            >
+              <Facebook className="w-4 h-4" />
+            </a>
           </div>
-
         </div>
 
-        {/* Copyright Bottom Bar */}
-        <div className="text-center text-xs text-slate-400 font-medium">
-          © 2026 Thanuka Vishal. All rights reserved.
+        {/* Bottom Copyright Bar */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-xs text-[#64748B]">
+          <span>© 2026 Thanuka Vishal. All rights reserved.</span>
+          <span>University of Peradeniya · Kandy, Sri Lanka</span>
         </div>
-
       </div>
     </footer>
   );

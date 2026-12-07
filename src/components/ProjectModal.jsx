@@ -13,14 +13,14 @@ import { useTerminalMode } from '../context/TerminalModeContext';
 
 export default function ProjectModal({ project, onClose }) {
   const { terminalMode } = useTerminalMode();
-  const accentText = terminalMode ? 'text-emerald-400' : 'text-cyan-400';
+  const accentText = terminalMode ? 'text-emerald-400' : 'text-[#24D6C4]';
   const accentPill = terminalMode
-    ? 'bg-emerald-400 text-[#080B1A]'
-    : 'bg-cyan-400 text-[#080B1A]';
-  const accentDot = terminalMode ? 'bg-emerald-400' : 'bg-cyan-400';
+    ? 'bg-emerald-400 text-[#080B14]'
+    : 'bg-[#24D6C4] text-[#080B14]';
+  const accentDot = terminalMode ? 'bg-emerald-400' : 'bg-[#24D6C4]';
   const accentBorderHover = terminalMode
     ? 'hover:border-emerald-400/40'
-    : 'hover:border-cyan-400/40';
+    : 'hover:border-[#24D6C4]/40';
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -36,18 +36,31 @@ export default function ProjectModal({ project, onClose }) {
 
   if (!project) return null;
 
-  const { caseStudy } = project;
+  const caseStudy = project.caseStudy || {
+    overview: project.description || '',
+    theProblem: 'Details coming soon.',
+    theSolution: 'Details coming soon.',
+    myContribution: [],
+    technologies: project.tags || [],
+    architecture: [],
+    keyFeatures: [],
+    challenges: '',
+    result: '',
+  };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 overflow-y-auto bg-[#050713]/85 backdrop-blur-md animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 overflow-y-auto bg-[#060810]/85 backdrop-blur-md animate-fade-in">
       <div className="fixed inset-0" onClick={onClose} />
 
       <div
-        className="relative w-full max-w-4xl bg-[#080B1A] border border-white/15 rounded-3xl shadow-2xl overflow-hidden my-8 z-10 max-h-[90vh] flex flex-col text-slate-200"
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${project.title} Case Study`}
+        className="relative w-full max-w-4xl bg-[#080B14] border border-[#1B2636] rounded-3xl shadow-2xl overflow-hidden my-8 z-10 max-h-[90vh] flex flex-col text-[#F1F5F9]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Bar */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#050713] sticky top-0 z-20">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#1B2636] bg-[#0B101D] sticky top-0 z-20">
           <div className="flex items-center gap-3">
             <span
               className={`text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-full font-semibold ${accentPill}`}

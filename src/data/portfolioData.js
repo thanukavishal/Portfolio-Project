@@ -28,69 +28,91 @@ export const personalInfo = {
 export const servicesData = [
   {
     id: "fullstack",
-    title: "Full-Stack Web Dev",
+    num: "01",
+    title: "Full-Stack Web Development",
     category: "Engineering",
-    description: "Architecting end-to-end responsive web applications with modern reactive frontends, resilient REST APIs, and optimized databases.",
-    tags: ["React", "Node.js", "Express", "MongoDB", "REST APIs"],
+    categoryFilter: "Web Development",
+    description: "Architecting end-to-end web applications with modern React frontends, resilient Node/Express REST APIs, authentication, and optimized MongoDB & SQL data layers.",
+    tags: ["React", "Node.js", "Express", "MongoDB", "JWT", "Tailwind CSS"],
     mockupImg: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80",
+    deliverables: ["Modular REST APIs", "Responsive SPAs", "Role-Based Auth"],
   },
   {
     id: "aivision",
+    num: "02",
     title: "AI & Computer Vision",
     category: "Research & Systems",
-    description: "Building intelligent image processing pipelines, Optical Music Recognition (OMR), and data-driven algorithmic models.",
-    tags: ["Python", "OpenCV", "NumPy", "MIR", "Scikit-Learn"],
+    categoryFilter: "AI / ML",
+    description: "Building image processing pipelines, Optical Music Recognition (OMR) systems, morphological feature extraction, and data-driven algorithmic models in Python.",
+    tags: ["Python", "OpenCV", "NumPy", "MIDI Synthesis", "Scikit-Learn"],
     mockupImg: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=700&q=80",
+    deliverables: ["Image Preprocessing", "Feature Extraction", "Algorithmic Pipelines"],
   },
   {
     id: "uiux",
-    title: "UI/UX & Design Systems",
-    category: "Creative",
-    description: "Designing clean, accessible user interfaces, component libraries, and brand identity assets that engage users.",
-    tags: ["Figma", "Design Systems", "Prototyping", "Photoshop"],
+    num: "03",
+    title: "UI/UX & Design Solutions",
+    category: "Product Design",
+    categoryFilter: "UI / UX",
+    description: "Crafting high-clarity interfaces, interactive component systems, editorial typography, and cohesive visual identities from early wireframes to production code.",
+    tags: ["Figma", "Design Systems", "Prototyping", "Visual Hierarchy"],
     mockupImg: "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=700&q=80",
+    deliverables: ["Interactive Prototypes", "Component Libraries", "Brand & Visual Systems"],
   }
 ];
 
 export const experienceData = [
   {
-    organization: "Leo Club — University of Peradeniya",
-    period: "2024 — Present",
-    role: "Vice President",
-    description: "Overseeing university-wide community service initiatives, managing cross-functional student committees, and coordinating leadership development programs."
-  },
-  {
-    organization: "Vibhava Literary Association",
-    period: "2023 — Present",
-    role: "Lead Designer",
-    description: "Directing visual branding and creative layouts for premier university literary publications, promotional media campaigns, and cultural exhibitions."
-  },
-  {
-    organization: "Road to Rights",
-    period: "2023 — 2024",
-    role: "Volunteer Designer",
-    description: "Created high-visibility advocacy graphics and digital media campaigns empowering youth civic engagement and human rights awareness."
+    organization: "Jenesais (Pvt) Ltd",
+    period: "2025 — Present",
+    role: "UI/UX Designer",
+    type: "Industry",
+    description: "Designing user-centered web and product interfaces with an emphasis on research, information architecture, and design systems."
   },
   {
     organization: "University of Peradeniya",
     period: "2023 — Present",
-    role: "Academic Software & AI Projects",
-    description: "Developed comprehensive software systems including full-stack portals, algorithmic benchmarks, and Optical Music Recognition computer vision pipelines."
+    role: "BSc (Hons) in Computer Science",
+    type: "Education",
+    description: "Studying Artificial Intelligence, Computer Vision, Data Structures & Algorithms, and Software Engineering while building full-stack and research projects."
+  },
+  {
+    organization: "Leo Club — University of Peradeniya",
+    period: "2024 — Present",
+    role: "Vice President",
+    type: "Leadership",
+    description: "Overseeing university-wide community service initiatives, leading cross-functional student committees, and coordinating execution across teams."
+  },
+  {
+    organization: "Vibhava Literary Association",
+    period: "2023 — 2025",
+    role: "Lead Designer & Head of Social Media",
+    type: "Design & Leadership",
+    description: "Directed visual branding, editorial layouts, and digital campaigns for university literary publications and cultural exhibitions."
   }
 ];
 
-export const whyHireMeStats = {
-  title: "Why Hire me?",
-  description: "As a Computer Science undergraduate at the University of Peradeniya, I combine deep algorithmic foundations with practical full-stack engineering and visual design sensibilities. I learn fast, take ownership of complex challenges, and build reliable software that delivers measurable value.",
-  stats: [
-    { value: "15+", label: "Projects Completed" },
-    { value: "90%+", label: "OMR Note Accuracy" },
+export const technicalFocusData = {
+  currentFocus: "Seeking Software Engineering Internships & full-stack/AI product engineering roles.",
+  interests: [
+    "Full-Stack System Architecture",
+    "Computer Vision & Document / OMR Pipelines",
+    "Design-to-Production UI Engineering",
   ],
-  subpoints: [
-    "Proven full-stack engineering across MERN & Python ecosystems",
-    "Creative eye for typography, layout hierarchy, and user experience",
-    "Strong leadership experience as Vice President of UoP Leo Club"
-  ]
+  skillGroups: [
+    {
+      label: "Core Languages",
+      items: ["JavaScript (ES6+)", "Python", "Java", "C", "SQL"],
+    },
+    {
+      label: "Web & Backend",
+      items: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS", "REST APIs"],
+    },
+    {
+      label: "AI, Vision & Design",
+      items: ["OpenCV", "NumPy", "Scikit-Learn", "Figma", "Framer Motion"],
+    },
+  ],
 };
 
 export const featuredProjects = [

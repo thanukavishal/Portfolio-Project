@@ -9,14 +9,14 @@ export default function AllProjectsPage({ onBackToHome, onOpenCaseStudy, project
   const [searchQuery, setSearchQuery] = useState('');
   const { terminalMode } = useTerminalMode();
 
-  const accentText = terminalMode ? 'text-emerald-400' : 'text-cyan-400';
+  const accentText = terminalMode ? 'text-emerald-400' : 'text-[#24D6C4]';
   const accentPill = terminalMode
-    ? 'bg-emerald-400 text-[#080B1A]'
-    : 'bg-cyan-400 text-[#080B1A]';
+    ? 'bg-emerald-400 text-[#080B14]'
+    : 'bg-[#24D6C4] text-[#080B14]';
   const accentBorderHover = terminalMode
     ? 'hover:border-emerald-400/40'
-    : 'hover:border-cyan-400/40';
-  const accentFocus = terminalMode ? 'focus:border-emerald-400' : 'focus:border-cyan-400';
+    : 'hover:border-[#24D6C4]/40';
+  const accentFocus = terminalMode ? 'focus:border-emerald-400' : 'focus:border-[#24D6C4]';
 
   const categories = ['All', 'Full-Stack MERN', 'AI / Computer Vision', 'Full-Stack Web', 'Full-Stack / Template'];
 
@@ -33,7 +33,7 @@ export default function AllProjectsPage({ onBackToHome, onOpenCaseStudy, project
   });
 
   return (
-    <div className="min-h-screen bg-[#080B1A] pt-28 pb-24 text-slate-100">
+    <div className="min-h-screen bg-[#080B14] pt-28 pb-24 text-[#F1F5F9]">
       <div className="max-w-6xl mx-auto px-6">
         {/* Back Button */}
         <div className="mb-8">

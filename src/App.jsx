@@ -89,7 +89,7 @@ export default function App() {
 
   return (
     <TerminalModeProvider>
-      <div className="min-h-screen bg-[#080B1A] text-slate-100 font-sans selection:bg-cyan-400/30 selection:text-white">
+      <div className="min-h-screen bg-[#080B14] text-[#F1F5F9] font-sans selection:bg-[#24D6C4]/25 selection:text-white">
         <Navbar
           onNavigateHome={() => {
             setActivePage('home');
@@ -103,7 +103,6 @@ export default function App() {
           <main>
             <Hero onNavigateProjects={handleNavigateProjects} />
             <ProofStrip />
-            <Services onSelectService={handleNavigateProjects} services={services} />
             <Projects
               projects={featuredProjectsList}
               onOpenCaseStudy={(proj) => setActiveProject(proj)}
@@ -112,6 +111,7 @@ export default function App() {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             />
+            <Services onSelectService={handleNavigateProjects} services={services} />
             <HowIWork />
             <Experience experiences={experiences} />
             <About />

@@ -5,14 +5,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    color: #FFFFFF;
-    background-color: #080B1A;
+    color: #F1F5F9;
+    background-color: #080B14;
   }
 
   body {
-    background-color: #080B1A;
-    color: #94A3B8;
-    font-family: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #080B14;
+    color: #9BA8B8;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
   }
 
@@ -21,69 +21,37 @@
     width: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #080B1A;
+    background: #080B14;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1F2752;
+    background: #1B2636;
     border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #16C7B5;
+    background: #24D6C4;
   }
 }
 
-/* Modern Pill Buttons */
-.pill-btn-navy {
-  background-color: #16C7B5;
-  color: #080B1A;
-  font-weight: 700;
-  transition: all 0.25s ease;
-}
-.pill-btn-navy:hover {
-  background-color: #24E0CC;
-  transform: translateY(-1px);
-  box-shadow: 0 10px 20px -5px rgba(22, 199, 181, 0.35);
+/* Signature technical grid derived from TV geometric angles */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(27, 38, 54, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(27, 38, 54, 0.45) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
-.pill-btn-teal {
-  background-color: #16C7B5;
-  color: #080B1A;
-  font-weight: 700;
-  transition: all 0.25s ease;
-}
-.pill-btn-teal:hover {
-  background-color: #24E0CC;
-  transform: translateY(-1px);
-  box-shadow: 0 10px 20px -5px rgba(22, 199, 181, 0.35);
+.bg-tech-dots {
+  background-image: radial-gradient(rgba(36, 214, 196, 0.18) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-.pill-btn-outline {
-  border: 1.5px solid #1F2752;
-  color: #FFFFFF;
-  background-color: #0F142D;
-  transition: all 0.25s ease;
-}
-.pill-btn-outline:hover {
-  background-color: #13193A;
-  border-color: #16C7B5;
-  color: #16C7B5;
-  transform: translateY(-1px);
-}
-
-/* Modern Card Style */
-.modern-card {
-  background-color: #0F142D;
-  border: 1px solid #1F2752;
-  border-radius: 1.25rem;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.modern-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.5);
-  border-color: rgba(22, 199, 181, 0.4);
-}
-
-/* Script accent font styling */
-.font-script {
-  font-family: 'Caveat', cursive, sans-serif;
+/* Subtle TV-angle diagonal hairlines */
+.bg-tv-pattern {
+  background-image: repeating-linear-gradient(
+    -30deg,
+    transparent,
+    transparent 64px,
+    rgba(27, 38, 54, 0.25) 64px,
+    rgba(27, 38, 54, 0.25) 65px
+  );
 }
