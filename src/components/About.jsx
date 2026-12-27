@@ -1,113 +1,70 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Plus } from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { personalInfo } from '../data/portfolioData';
-import { useTerminalMode } from '../context/TerminalModeContext';
+import { resume } from './Navbar';
 
-export default function About() {
-  const { terminalMode } = useTerminalMode();
-  const accent = terminalMode ? 'text-emerald-400' : 'text-[#24D6C4]';
+const steps = [
+  ['Understand the problem', 'I start with the people who will use the product. What are they trying to do, and where do they get stuck?'],
+  ['Prototype the interaction', 'I sketch the main flow, build a small prototype, and check how it feels on a phone and a desktop.'],
+  ['Build and test', 'I connect the interface to the API and database, then test the full journey, including slow connections and missing data.'],
+];
 
+function Quotes({ items }) {
+  const [index,setIndex] = useState(0);
+  const item = items[index];
   return (
-    <section
-      id="about"
-      className="py-28 lg:py-36 px-5 sm:px-6 bg-[#080B14] relative overflow-hidden"
-    >
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        {/* Left 7 Cols: Editorial Story */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.5 }}
-          className="lg:col-span-7 space-y-6"
-        >
-          <p className={`font-mono text-xs uppercase tracking-[0.2em] ${accent}`}>
-            05 / about
-          </p>
-
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F1F5F9] leading-[1.08]">
-            Engineering with a designer’s eye.
-          </h2>
-
-          <div className="space-y-4 text-base sm:text-lg text-[#9BA8B8] leading-relaxed">
-            <p>
-              I’m <span className="text-[#F1F5F9] font-medium">{personalInfo.name}</span>, a Computer
-              Science undergraduate at the{' '}
-              <span className="text-[#F1F5F9] font-medium">{personalInfo.university}</span>. My work
-              sits at the intersection of solid backend engineering—like REST APIs and OpenCV computer
-              vision pipelines—and intentional, human-centered interfaces.
-            </p>
-            <p>
-              Beyond coursework and code, leading the{' '}
-              <span className="text-[#F1F5F9] font-medium">Leo Club of UoP</span> as Vice President
-              and directing visual design for university publications taught me how to turn ambiguous
-              ideas into clear execution with real teams.
-            </p>
-          </div>
-
-          {/* Crisp Inline Metadata */}
-          <div className="pt-6 border-t border-[#1B2636] grid grid-cols-2 sm:grid-cols-3 gap-6 font-mono text-xs">
-            <div>
-              <div className="text-[#64748B] uppercase">Location</div>
-              <div className="text-[#F1F5F9] mt-1">{personalInfo.location}</div>
-            </div>
-            <div>
-              <div className="text-[#64748B] uppercase">Degree</div>
-              <div className="text-[#F1F5F9] mt-1">BSc (Hons) CS</div>
-            </div>
-            <div className="col-span-2 sm:col-span-1">
-              <div className="text-[#64748B] uppercase">Availability</div>
-              <div className={`${accent} mt-1`}>Internships &amp; Teams</div>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Right 5 Cols: Portrait Frame */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.55 }}
-          className="lg:col-span-5"
-        >
-          <div className="group rounded-2xl border border-[#1B2636] bg-[#101625] overflow-hidden shadow-2xl">
-            {/* Minimal Technical Header */}
-            <div className="flex items-center justify-between px-4 py-3 border-b border-[#1B2636] bg-[#0B101D]">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#1B2636]" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#1B2636]" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#24D6C4]" />
-              </div>
-              <span className="font-mono text-[11px] text-[#9BA8B8]">
-                {terminalMode ? 'whoami.png' : 'thanuka_vishal.portrait'}
-              </span>
-              <span className="font-mono text-[10px] text-[#64748B]">UoP · LK</span>
-            </div>
-
-            {/* Portrait */}
-            <div className="relative aspect-[4/4.2] overflow-hidden bg-[#080B14]">
-              <img
-                src={personalInfo.portraitImage}
-                alt={personalInfo.name}
-                className="w-full h-full object-cover object-top grayscale contrast-115 group-hover:grayscale-0 group-hover:scale-[1.03] transition-all duration-700"
-              />
-              <div
-                className={`pointer-events-none absolute inset-0 mix-blend-color opacity-25 group-hover:opacity-0 transition-opacity duration-700 ${
-                  terminalMode ? 'bg-emerald-500' : 'bg-[#24D6C4]'
-                }`}
-              />
-            </div>
-
-            {/* Mono Footer */}
-            <div className="px-4 py-3 border-t border-[#1B2636] bg-[#0B101D] font-mono text-[11px] text-[#9BA8B8] flex items-center justify-between gap-2">
-              <span>
-                focus: <span className="text-[#F1F5F9]">Full-Stack &amp; CV</span>
-              </span>
-              <span className={accent}>Kandy, Sri Lanka</span>
-            </div>
-          </div>
-        </motion.div>
+    <div className="quotes split">
+      <div>{item.avatar ? <img src={item.avatar} alt={item.author} loading="lazy"/> : 'Testimonials'}</div>
+      <div aria-live="polite">
+        <motion.figure key={item._id} initial={{opacity:0}} animate={{opacity:1}}>
+          <blockquote>“{item.quote}”</blockquote>
+          <figcaption>{item.author}<br/><small>{[item.role,item.institution].filter(Boolean).join(', ')}</small></figcaption>
+        </motion.figure>
+        {items.length > 1 && <div className="flex gap-3">
+          <button className="round" aria-label="Previous testimonial" onClick={()=>setIndex((index+items.length-1)%items.length)}><ArrowLeft /></button>
+          <button className="round" aria-label="Next testimonial" onClick={()=>setIndex((index+1)%items.length)}><ArrowRight /></button>
+        </div>}
       </div>
-    </section>
+    </div>
+  );
+}
+
+export default function About({ experiences, testimonials }) {
+  const ref = useRef(null);
+  const reduced = useReducedMotion();
+  const {scrollYProgress} = useScroll({target:ref,offset:['start end','end start']});
+  const x = useTransform(scrollYProgress,[0,.5,1],['74%','0%','-74%']);
+  const y = useTransform(scrollYProgress,[0,1],['36%','-36%']);
+  return (
+    <>
+      <section id="about">
+        <div className="portrait" ref={ref}>
+          <motion.h2 style={reduced ? {} : {x}}>About me</motion.h2>
+          <motion.img style={reduced ? {} : {y}} loading="lazy" src={personalInfo.portraitImage} alt={personalInfo.name} />
+        </div>
+        <div className="split">
+          <h3>{personalInfo.name}<br />{personalInfo.location}</h3>
+          <div>
+            <p>I’m studying Computer Science at the {personalInfo.university}. I’m especially interested in how AI tools fit into everyday work, and how design can make them easier to use.</p>
+            <a className="round" href={resume} target="_blank" rel="noreferrer">View résumé <ArrowUpRight /></a>
+          </div>
+        </div>
+      </section>
+      <section id="experience">
+        <motion.h2 initial={reduced ? false : {filter:'blur(14px)',opacity:0}} whileInView={{filter:'blur(0px)',opacity:1}} transition={{duration:.8}} viewport={{once:true}}>Experience &amp; education</motion.h2>
+        {experiences.map(e=><article key={e._id}>
+          <small>{e.period}</small><h3>{e.role}<br/><small>{e.organization}</small></h3><p>{e.description}</p>
+        </article>)}
+        {!experiences.length && <article><small>Education</small><h3>{personalInfo.university}</h3><p>{personalInfo.degree}</p></article>}
+        <div className="split" id="process">
+          <h2>How I work</h2>
+          <div>{steps.map(([title,body])=><details key={title}>
+            <summary>{title}<Plus /></summary><p>{body}</p>
+          </details>)}</div>
+        </div>
+        {!!testimonials.length && <Quotes items={testimonials} />}
+      </section>
+    </>
   );
 }
