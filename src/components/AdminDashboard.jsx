@@ -1,3 +1,6 @@
+import Settings from './admin/Website';
+import Analytics from './admin/Analytics';
+import { ChartColumn } from 'lucide-react';
 import React, { useState, useEffect } from 'react';
 import {
   ArrowUpRight,
@@ -41,7 +44,9 @@ import './admin/studio-admin.css';
 const entries = Object.entries(types);
 const nav = {
   overview: { label: 'Overview', icon: LayoutDashboard },
+  analytics: { label: 'Analytics', icon: ChartColumn },
   ...types,
+  website: { label: 'Website & SEO', icon: Globe },
   featured: { label: 'Featured', icon: Star },
   media: { label: 'Media library', icon: Photo },
   trash: { label: 'Trash', icon: Trash2 },
@@ -181,7 +186,24 @@ function Workspace({ logout, light, toggle }) {
     const t = setTimeout(() => notify(''), 3000);
     return () => clearTimeout(t);
   }, [toast]);
+  const [unsaved, dirty] = useState(false);
+  useEffect(() => {
+    if (!unsaved) return;
+    const guard = (e) => {
+      e.preventDefault();
+      e.returnValue = true;
+    };
+    window.addEventListener('beforeunload', guard);
+    return () => window.removeEventListener('beforeunload', guard);
+  }, [unsaved]);
   function go(k) {
+    if (
+      k !== page &&
+      unsaved &&
+      !window.confirm('Discard unsaved website changes?')
+    )
+      return;
+    if (k !== page) dirty(false);
     change(k);
     menu(false);
     select([]);
@@ -240,14 +262,14 @@ function Workspace({ logout, light, toggle }) {
       wait(false);
     }
   }
-  function save(payload) {
+  function save(payload, restoring) {
     const { kind, item } = edit;
     const id = item._id;
     run(
       kind,
       () =>
         request(
-          '/' + kind + (id ? '/' + id : ''),
+          '/' + kind + (id ? '/' + id : '') + (restoring ? '?restore=1' : ''),
           json(id ? 'PUT' : 'POST', payload),
         ),
       'Changes saved',
@@ -383,7 +405,7 @@ function Workspace({ logout, light, toggle }) {
         <Logo />
         {Object.entries(nav).map(([k, v]) => (
           <React.Fragment key={k}>
-            {['projects', 'featured'].includes(k) && (
+            {['projects', 'website'].includes(k) && (
               <small>{k === 'projects' ? 'Content' : 'Manage'}</small>
             )}
             <button
@@ -402,7 +424,17 @@ function Workspace({ logout, light, toggle }) {
           <span>
             Thanuka Vishal<small>Administrator</small>
           </span>
-          <Icon icon={LogOut} title="Sign out" onClick={logout} />
+          <Icon
+            icon={LogOut}
+            title="Sign out"
+            onClick={() => {
+              if (
+                !unsaved ||
+                window.confirm('Discard unsaved website changes?')
+              )
+                logout();
+            }}
+          />
         </div>
       </aside>
       <main>
@@ -438,13 +470,17 @@ function Workspace({ logout, light, toggle }) {
               <p>
                 {overview
                   ? 'Welcome back, Thanuka.'
-                  : page === 'featured'
-                    ? 'Drag to reorder. The first three projects appear in the hero.'
-                    : page === 'trash'
-                      ? 'Restore an entry as a private draft.'
-                      : page === 'media'
-                        ? 'Upload images and reuse them across your portfolio.'
-                        : 'Drag items to change their order on the site.'}
+                  : page === 'website'
+                    ? 'Edit content and preview changes before publishing.'
+                    : page === 'analytics'
+                      ? 'Explore how visitors use your portfolio.'
+                      : page === 'featured'
+                        ? 'Drag to reorder. The first three projects appear in the hero.'
+                        : page === 'trash'
+                          ? 'Restore an entry as a private draft.'
+                          : page === 'media'
+                            ? 'Upload images and reuse them across your portfolio.'
+                            : 'Drag items to change their order on the site.'}
               </p>
             </div>
             {(overview || regular) && (
@@ -536,6 +572,10 @@ function Workspace({ logout, light, toggle }) {
                 </button>
               </div>
             </>
+          ) : page === 'website' ? (
+            <Settings dirty={dirty} />
+          ) : page === 'analytics' ? (
+            <Analytics projects={projects} />
           ) : page === 'media' ? (
             <Library />
           ) : page === 'featured' ? (

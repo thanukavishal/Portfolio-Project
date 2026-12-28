@@ -24,7 +24,7 @@ const vertexShader = `
 
 const fragmentShader = `
   varying vec3 vNormal, vView, vLocal;
-  uniform float time;
+  uniform float time, glow;
   uniform vec2 contour[8];
   float edgeDistance(vec2 p) {
     float d = 1.;
@@ -56,12 +56,12 @@ const fragmentShader = `
     c += lilac*.21*band(abs(vLocal.z)-.111,.012);
     float d = edgeDistance(vLocal.xy);
     float shine = .2+.75*band(sweep+.2,.31)+.6*band(r.y-.2,.25);
-    c += (lilac*band(d,.044)+vec3(.85)*band(d,.008))*shine*abs(n.z);
+    c += glow*(lilac*band(d,.044)+vec3(.85)*band(d,.008))*shine*abs(n.z);
     gl_FragColor = vec4(c,1.);
   }
 `;
 
-export function mountCrystal(canvas, progress) {
+export function mountCrystal(canvas, progress,speed=1,glow=1) {
   const context = canvas.getContext('webgl2', { alpha: true, antialias: true });
   if (!context) return;
   const renderer = new WebGLRenderer({ canvas, context, alpha: true, antialias: true });
@@ -75,7 +75,7 @@ export function mountCrystal(canvas, progress) {
     // Both four-point paths repeat once to fill the eight segment slots.
     const contour = points.length === 8 ? points : [...points, ...points];
     const material = new ShaderMaterial({
-      vertexShader, fragmentShader, uniforms: { time, contour: {value:contour} },
+      vertexShader, fragmentShader, uniforms: { time, glow:{value:glow}, contour: {value:contour} },
     });
     const geo = new ExtrudeGeometry(new Shape(points), {
       depth: .21, bevelThickness: .015, bevelSize: .012, bevelSegments: 5,
@@ -102,7 +102,7 @@ export function mountCrystal(canvas, progress) {
     if (progress.get() > .54 || now - last < 1000 / 65) return;
     last = now;
     start ??= now;
-    const t = (now - start) / 1000;
+    const t = (now - start)*speed / 1000;
     tilt.lerp(target, .065);
     const turn = Math.max(0, Math.min(1, (t % 11 - 5) / 5));
     const angle = Math.PI * (1 - Math.cos(Math.PI * turn));

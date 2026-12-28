@@ -771,3 +771,134 @@ html:has(.tv dialog[open]) {
     width: auto;
   }
 }
+.tv .block-card,
+.tv .frame-panel,
+.tv .settings fieldset,
+.tv .reports {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-content: start;
+}
+.tv .block-card,
+.tv .frame-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 20px;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+.tv .block-card pre {
+  white-space: pre-wrap;
+  max-height: 200px;
+  overflow: auto;
+  color: var(--sub);
+  font-size: 12px;
+}
+.tv .block-card summary {
+  cursor: pointer;
+}
+.tv .settings,
+.tv .report-grid {
+  display: grid;
+  grid-template-columns: minmax(330px, 2fr) minmax(0, 3fr);
+  gap: 20px;
+  align-items: start;
+}
+.tv .settings nav,
+.tv dialog nav {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.tv .settings nav button,
+.tv dialog nav button {
+  font-size: 12px;
+  padding: 7px 9px;
+}
+.tv .frame-panel {
+  position: sticky;
+  top: 88px;
+  padding: 14px;
+  overflow: hidden;
+}
+.tv .frame-box {
+  width: 100%;
+  position: relative;
+  background: #090909;
+  overflow: auto;
+  border-radius: 8px;
+}
+.tv .frame-box iframe {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  transform-origin: top center;
+  max-width: none;
+  border: 0;
+  background: black;
+}
+.tv .reports .stats {
+  grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+}
+.tv .report-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+}
+.tv .meter,
+.tv .meter i {
+  height: 5px;
+  background: var(--line);
+  border-radius: 3px;
+  display: block;
+  margin-top: 6px;
+}
+.tv .meter i {
+  background: #9875ff;
+}
+.tv .chart {
+  height: 190px;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(1px, 0.5vw, 10px);
+  background: repeating-linear-gradient(
+    0deg,
+    var(--line) 0 1px,
+    transparent 1px 25%
+  );
+}
+.tv .chart > div {
+  flex: 1;
+  background: linear-gradient(#b399ff, #7247ee88);
+  border-radius: 5px 5px 0 0;
+}
+.tv .chart > div:hover {
+  background: var(--violet);
+}
+.tv .editbody .frame-panel {
+  top: 0;
+}
+@media (max-width: 1100px) {
+  .tv .settings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tv .frame-panel {
+    position: static;
+  }
+}
+@media (max-width: 600px) {
+  .tv .block-card,
+  .tv .frame-panel {
+    padding: 12px;
+  }
+  .tv .frame-panel button {
+    font-size: 11px;
+    padding: 4px;
+  }
+  .tv .settings .line {
+    flex-wrap: wrap;
+  }
+  .tv main > header {
+    font-size: 11px;
+    gap: 4px;
+  }
+}

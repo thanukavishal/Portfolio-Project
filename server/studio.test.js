@@ -94,5 +94,63 @@ test(
     );
     await call(path, 'PUT', { status: 'published' }, token);
     assert.deepEqual(await titles(), ['New', 'Existing']);
+    // New fields must disappear on restore, including records created before Studio.
+    const oldPath = 'projects/' + legacy.insertedId;
+    const blocks = [{ kind: 'Code', text: 'test' }];
+    await call(oldPath, 'PUT', { customStudy: true, blocks }, token);
+    const revisions = 'admin/' + oldPath + '/history';
+    assert.equal((await call(revisions)).status, 401);
+    const [{ values }] = await (
+      await call(revisions, 'GET', undefined, token)
+    ).json();
+    assert.equal(values.title, 'Existing');
+    const getLegacy = async () =>
+      (await (await call('projects')).json()).find(
+        (i) => i.title === 'Existing',
+      );
+    assert.equal((await getLegacy()).blocks[0].kind, 'Code');
+    assert.equal((await getLegacy()).history, undefined);
+    assert.equal(
+      (
+        await call(
+          oldPath + '?restore=1',
+          'PUT',
+          { ...values, status: 'published' },
+          token,
+        )
+      ).status,
+      200,
+    );
+    assert.equal((await getLegacy()).blocks.length, 0);
+    assert.equal((await getLegacy()).customStudy, undefined);
+    assert.equal(
+      (await call('admin/website', 'PUT', { headline: 'Changed' }, token))
+        .status,
+      200,
+    );
+    assert.equal((await (await call('website')).json()).headline, 'Changed');
+    await call('admin/website', 'PUT', {}, token);
+    const site = await (await call('website')).json();
+    assert.equal(site.headline, undefined);
+    assert.equal(site.history, undefined);
+    assert.equal((await call('admin/analytics')).status, 401);
+    assert.equal(
+      (await call('events', 'POST', { event: 'invalid' })).status,
+      400,
+    );
+    assert.equal(
+      (
+        await call('events', 'POST', {
+          event: 'view',
+          source: 'direct',
+          device: 'mobile',
+        })
+      ).status,
+      204,
+    );
+    const [day] = await (
+      await call('admin/analytics', 'GET', undefined, token)
+    ).json();
+    assert.deepEqual(day.counts, { view: 1, direct: 1, mobile: 1 });
   },
 );

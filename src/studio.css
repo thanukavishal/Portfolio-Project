@@ -286,3 +286,12 @@ html:has(.sheet[open]) { overflow: hidden; }
   .toolbelt { margin-top:14px; }
   .tool-set span { font-size:15px; }
 }
+.study-block pre{overflow:auto;padding:18px;background:#08080a;border-radius:8px}
+.study-block strong{color:white}
+.study-block video,.study-block figure,.study-compare{margin-top:18px}
+.study-block img,.study-block video{width:100%;border-radius:6px}
+.study-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.study-compare{position:relative}
+.study-compare img{margin:0}
+.study-compare img+img{position:absolute;inset:0;height:100%;object-fit:cover}
+.study-compare input{position:absolute;bottom:15px;width:90%;left:5%;accent-color:#977aff}

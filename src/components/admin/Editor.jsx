@@ -1,3 +1,5 @@
+import { History, Preview } from './Preview';
+import Blocks, { convert } from './Blocks';
 import React, { useRef, useState, useEffect } from 'react';
 import { X, Plus, Upload, Check } from 'lucide-react';
 import { API_BASE, request } from '../../api/portfolioApi';
@@ -213,11 +215,14 @@ export default function Editor({ kind, item, close, save, busy, error }) {
     [warning, warn] = useState(''),
     [discard, ask] = useState(false);
   const project = kind === 'projects';
+  const [restoring, restored] = useState(false);
   const tabs = [
     'Overview',
     ...(spec.image ? ['Media'] : []),
     ...(project ? ['Case study', 'Links'] : []),
     'Publishing',
+    'Preview',
+    ...(item._id ? ['History'] : []),
   ];
   const exit = () => (dirty ? ask(true) : close());
   useEffect(() => {
@@ -248,7 +253,7 @@ export default function Editor({ kind, item, close, save, busy, error }) {
       open('Links');
       return warn('Links must start with http:// or https://');
     }
-    save({ ...data, status });
+    save({ ...data, status }, restoring);
   }
   function field(k) {
     const nested = tab === 'Case study';
@@ -365,7 +370,70 @@ export default function Editor({ kind, item, close, save, busy, error }) {
             />
           </>
         )}
-        {tab === 'Case study' && study.map(field)}
+        {tab === 'History' && (
+          <History
+            path={kind + '/' + item._id}
+            restore={(values) => {
+              restored(true);
+              mark(true);
+              set({
+                ...values,
+                status:
+                  values.status === 'trash'
+                    ? 'draft'
+                    : values.status || 'published',
+              });
+              open('Overview');
+            }}
+          />
+        )}
+        {tab === 'Preview' && (
+          <Preview
+            draft={
+              project
+                ? { project: data }
+                : { kind, item: { ...data, _id: item._id || 'preview' } }
+            }
+            close={() => open('Overview')}
+          />
+        )}
+        {tab === 'Case study' && (
+          <>
+            <div className="line">
+              <button
+                className={!data.customStudy ? 'active' : ''}
+                onClick={() => patch('customStudy', false)}
+              >
+                Classic
+              </button>
+              <button
+                className={data.customStudy ? 'active' : ''}
+                onClick={() => {
+                  if (!data.blocks?.length && !data.customStudy)
+                    patch('blocks', convert(data.caseStudy));
+                  patch('customStudy', true);
+                }}
+              >
+                Block builder
+              </button>
+            </div>
+            {data.customStudy ? (
+              <>
+                <p>
+                  Blocks replace the classic sections in the project dialog. The
+                  original fields stay available under Classic. Copy image URLs
+                  from Media library.
+                </p>
+                <Blocks
+                  blocks={data.blocks}
+                  change={(v) => patch('blocks', v)}
+                />
+              </>
+            ) : (
+              study.map(field)
+            )}
+          </>
+        )}
         {tab === 'Links' && ['githubUrl', 'liveUrl'].map(field)}
         {tab === 'Publishing' && (
           <>

@@ -14,6 +14,16 @@ const projectSchema = new mongoose.Schema(
     githubUrl: { type: String, default: '' },
     liveUrl: { type: String, default: '' },
     featured: { type: Boolean, default: false },
+    blocks: [
+      {
+        kind: String,
+        title: String,
+        text: String,
+        url: String,
+        second: String,
+      },
+    ],
+    customStudy: Boolean,
     caseStudy: {
       overview: { type: String, default: '' },
       theProblem: { type: String, default: '' },

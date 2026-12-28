@@ -1,3 +1,4 @@
+import studio, { historyRoute, revise } from './studio.js';
 import media from './media.js';
 import express from 'express';
 import mongoose from 'mongoose';
@@ -113,6 +114,7 @@ function registerCrudRoutes(path, Model) {
     path,
     list({ $or: [{ status: 'published' }, { status: { $exists: false } }] }),
   );
+  historyRoute(app, adminPath, Model);
   app.get(adminPath, requireAuth, list({}));
   app.put(adminPath + '/order', requireAuth, async (req, res, next) => {
     try {
@@ -147,7 +149,7 @@ function registerCrudRoutes(path, Model) {
   // Protected POST create
   app.post(path, requireAuth, async (req, res) => {
     try {
-      const item = new Model(req.body);
+      const item = new Model({ ...req.body, history: undefined });
       const saved = await item.save();
 
       res.status(201).json(saved);
@@ -161,11 +163,13 @@ function registerCrudRoutes(path, Model) {
   // Protected PUT update
   app.put(`${path}/:id`, requireAuth, async (req, res) => {
     try {
-      const updated = await Model.findByIdAndUpdate(req.params.id, req.body, {
-        new: true,
-        runValidators: true,
-      });
-
+      const updated = await revise(
+        Model,
+        req.params.id,
+        req.body,
+        false,
+        req.query.restore === '1',
+      );
       if (!updated) {
         return res.status(404).json({
           error: 'Item not found',
@@ -183,7 +187,7 @@ function registerCrudRoutes(path, Model) {
   // Protected DELETE
   app.delete(`${path}/:id`, requireAuth, async (req, res) => {
     try {
-      const deleted = await Model.findByIdAndUpdate(req.params.id, {
+      const deleted = await revise(Model, req.params.id, {
         status: 'trash',
       });
 
@@ -205,6 +209,7 @@ function registerCrudRoutes(path, Model) {
   });
 }
 
+app.use('/api', studio);
 app.use('/api/media', media);
 // Register API endpoints
 registerCrudRoutes('/api/services', Service);
@@ -214,11 +219,9 @@ registerCrudRoutes('/api/testimonials', Testimonial);
 
 app.use((error, req, res, next) => {
   console.error(error.message);
-  res
-    .status(error.status || 500)
-    .json({
-      error: error.status === 413 ? 'Image exceeds 3 MB' : 'Request failed',
-    });
+  res.status(error.status || 500).json({
+    error: error.status === 413 ? 'Image exceeds 3 MB' : 'Request failed',
+  });
 });
 
 // Root endpoint
