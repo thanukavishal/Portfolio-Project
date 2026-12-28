@@ -1,7 +1,9 @@
+import { publication } from './publication.js';
 import mongoose from 'mongoose';
 
 const projectSchema = new mongoose.Schema(
   {
+    ...publication,
     id: { type: String },
     title: { type: String, required: true },
     subtitle: { type: String, default: '' },
@@ -29,7 +31,7 @@ const projectSchema = new mongoose.Schema(
       result: { type: String, default: '' },
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 export default mongoose.model('Project', projectSchema);

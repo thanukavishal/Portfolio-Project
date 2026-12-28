@@ -1,4 +1,4 @@
-
+import media from './media.js';
 import express from 'express';
 import mongoose from 'mongoose';
 import cors from 'cors';
@@ -80,11 +80,9 @@ app.post('/api/auth/login', (req, res) => {
     });
   }
 
-  const token = jwt.sign(
-    { role: 'admin' },
-    process.env.JWT_SECRET,
-    { expiresIn: '7d' }
-  );
+  const token = jwt.sign({ role: 'admin' }, process.env.JWT_SECRET, {
+    expiresIn: '7d',
+  });
 
   res.json({ token });
 });
@@ -98,16 +96,51 @@ app.get('/api/auth/verify', requireAuth, (req, res) => {
 
 // Register CRUD routes for Mongoose models
 function registerCrudRoutes(path, Model) {
-
-  // Public GET all
-  app.get(path, async (req, res) => {
+  const adminPath = path.replace('/api/', '/api/admin/');
+  const list = (filter) => async (req, res, next) => {
     try {
-      const items = await Model.find().sort({ createdAt: 1 });
-      res.json(items);
+      const items = await Model.find(filter).sort({ createdAt: 1, _id: 1 });
+      // Unranked records, including legacy ones, keep creation order at the end.
+      const rank = (item) => item.displayOrder || Infinity;
+      res
+        .set('Cache-Control', 'no-store')
+        .json(items.sort((a, b) => rank(a) - rank(b)));
     } catch (error) {
-      res.status(500).json({
-        error: error.message,
-      });
+      next(error);
+    }
+  };
+  app.get(
+    path,
+    list({ $or: [{ status: 'published' }, { status: { $exists: false } }] }),
+  );
+  app.get(adminPath, requireAuth, list({}));
+  app.put(adminPath + '/order', requireAuth, async (req, res, next) => {
+    try {
+      const ids = req.body.ids;
+      if (
+        !Array.isArray(ids) ||
+        !ids.length ||
+        new Set(ids).size !== ids.length ||
+        ids.some(
+          (id) => typeof id !== 'string' || !mongoose.isObjectIdOrHexString(id),
+        ) ||
+        (await Model.countDocuments({ _id: { $in: ids } })) !== ids.length
+      )
+        return res
+          .status(400)
+          .json({ error: 'Invalid ordering. Refresh and try again.' });
+      await Model.bulkWrite(
+        ids.map((_id, i) => ({
+          updateOne: {
+            filter: { _id },
+            update: { $set: { displayOrder: i + 1 } },
+            timestamps: false,
+          },
+        })),
+      );
+      res.json({ ok: true });
+    } catch (error) {
+      next(error);
     }
   });
 
@@ -128,14 +161,10 @@ function registerCrudRoutes(path, Model) {
   // Protected PUT update
   app.put(`${path}/:id`, requireAuth, async (req, res) => {
     try {
-      const updated = await Model.findByIdAndUpdate(
-        req.params.id,
-        req.body,
-        {
-          new: true,
-          runValidators: true,
-        }
-      );
+      const updated = await Model.findByIdAndUpdate(req.params.id, req.body, {
+        new: true,
+        runValidators: true,
+      });
 
       if (!updated) {
         return res.status(404).json({
@@ -154,7 +183,9 @@ function registerCrudRoutes(path, Model) {
   // Protected DELETE
   app.delete(`${path}/:id`, requireAuth, async (req, res) => {
     try {
-      const deleted = await Model.findByIdAndDelete(req.params.id);
+      const deleted = await Model.findByIdAndUpdate(req.params.id, {
+        status: 'trash',
+      });
 
       if (!deleted) {
         return res.status(404).json({
@@ -174,11 +205,21 @@ function registerCrudRoutes(path, Model) {
   });
 }
 
+app.use('/api/media', media);
 // Register API endpoints
 registerCrudRoutes('/api/services', Service);
 registerCrudRoutes('/api/experiences', Experience);
 registerCrudRoutes('/api/projects', Project);
 registerCrudRoutes('/api/testimonials', Testimonial);
+
+app.use((error, req, res, next) => {
+  console.error(error.message);
+  res
+    .status(error.status || 500)
+    .json({
+      error: error.status === 413 ? 'Image exceeds 3 MB' : 'Request failed',
+    });
+});
 
 // Root endpoint
 app.get('/', (req, res) => {
