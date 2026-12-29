@@ -203,6 +203,11 @@ html:has(.sheet[open]) { overflow: hidden; }
 .project-sheet :is(section,img,.cover-art,.round) { margin-top: 2em; }
 .project-sheet .cover-art { height: 34vh; font-size: 2em; }
 .project-sheet .round { margin-right: .7em; }
+.project-links:not(:empty) { display: flex; flex-wrap: wrap; gap: .75em; margin-top: 1.4em; }
+.project-sheet .project-links .round { margin: 0; }
+@media (max-width: 480px) {
+  .project-sheet .project-links .round { padding: .9em 1em; gap: .5em; }
+}
 
 @media (max-width: 950px) {
   .nav-bar { grid-template-columns: 1fr auto auto; gap: 1.3em; }

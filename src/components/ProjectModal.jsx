@@ -45,6 +45,26 @@ export default function ProjectModal({ project, onClose }) {
         <h2 id="case-title">{project.title}</h2>
         {project.subtitle && <h3>{project.subtitle}</h3>}
         <p>{project.description}</p>
+        <div className="project-links">
+          {[
+            [project.liveUrl, 'Live site'],
+            [project.githubUrl, 'GitHub'],
+          ].map(
+            ([url, label]) =>
+              /^https?:\/\//i.test(url) && (
+                <a
+                  className="round"
+                  key={label}
+                  href={url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {label}
+                  <ArrowUpRight />
+                </a>
+              ),
+          )}
+        </div>
         <Cover project={project} />
         {project.customStudy ? (
           <StudyBlocks blocks={project.blocks || []} />
@@ -73,24 +93,6 @@ export default function ProjectModal({ project, onClose }) {
               </section>
             ) : null,
           )
-        )}
-        {[
-          [project.liveUrl, 'Live site'],
-          [project.githubUrl, 'GitHub'],
-        ].map(
-          ([url, label]) =>
-            /^https?:\/\//i.test(url) && (
-              <a
-                className="round"
-                key={label}
-                href={url}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {label}
-                <ArrowUpRight />
-              </a>
-            ),
         )}
       </article>
     </dialog>
